@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогресс и прогноз балла — Ушаков 1935</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <span class="mono">Кабинет · прогноз считается по ответам в тренажёрах</span>
+    <h1 class="big">Прогресс</h1>
+  </section>
+  <section>
+    <span class="mono">Прогноз балла ЕГЭ · тестовая часть (без сочинения)</span>
+    <div class="scorebox" id="scorebox"></div>
+    <div class="note">Прогноз — не процент решённых задач, а сумма шансов решить каждый номер. Диапазон показывает честный разброс: столько баллов вы наберёте сегодня с вероятностью 80%. Сочинение (задание 27) в прогноз не входит.</div>
+  </section>
+  <section>
+    <h2 class="sec">Где теряются баллы</h2>
+    <p class="sub">Номера, которые дадут больше всего баллов, если довести их навыки до уверенного уровня.</p>
+    <table class="stats" id="gains"></table>
+  </section>
+  <section>
+    <h2 class="sec">Шанс решить номер</h2>
+    <table class="stats" id="probs"></table>
+  </section>
+  <section>
+    <h2 class="sec">Навыки</h2>
+    <table class="stats" id="skills"></table>
+  </section>
+  <section>
+    <h2 class="sec">История задач</h2>
+    <ul class="hist" id="hist"></ul>
+  </section>
+  <section>
+    <h2 class="sec">Данные</h2>
+    <p class="sub">Прогресс хранится только в этом браузере. Сохраните файл, чтобы перенести его на другое устройство или уберечь от очистки браузера.</p>
+    <p class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 40px">
+      <button class="btn" id="export">Экспорт прогресса</button>
+      <button class="btn" id="import-btn">Импорт прогресса</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+      <button class="btn ghost" id="reset">Сбросить прогресс</button>
+    </p>
+    <div id="flags-box"></div>
+  </section>
+</main>
+<script src="js/ui.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/progress.js"></script>
+</body>
+</html>

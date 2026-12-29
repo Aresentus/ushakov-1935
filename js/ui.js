@@ -1,0 +1,59 @@
+"use strict";
+function $(sel, root) { return (root || document).querySelector(sel); }
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+function pct(x) { return Math.round(x * 100) + "%"; }
+async function loadSpec() { return (await fetch("data/spec.json")).json(); }
+async function loadTasks(n) { return (await fetch("data/tasks/" + n + ".json")).json(); }
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+function normAnswer(s) {
+  return String(s).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+}
+function checkAnswer(task, raw) {
+  if (task.number === 4) {
+    const digits = [...new Set(String(raw).replace(/\D/g, "").split(""))].sort().join("");
+    return digits === task.answer;
+  }
+  return normAnswer(raw) === normAnswer(task.answer);
+}
+function markNav() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll("nav.main a").forEach(a => {
+    if (a.getAttribute("href") === page) a.classList.add("active");
+  });
+}
+const NAV = [
+  ["topics.html", "Темы"],
+  ["trainers.html", "Тренажёры"],
+  ["progress.html", "Прогресс"]
+];
+function siteHeader() {
+  const h = el("header", "site");
+  const w = el("div", "wrap");
+  const logo = el("a", "logo", "УШАКОВ&nbsp;1935");
+  logo.href = "index.html";
+  const nav = el("nav", "main");
+  NAV.forEach(([href, label]) => {
+    const a = el("a", null, label); a.href = href; nav.appendChild(a);
+  });
+  w.append(logo, nav); h.appendChild(w);
+  document.body.prepend(h);
+  markNav();
+}
+function siteFooter() {
+  const f = el("footer", "site");
+  f.innerHTML = '<div class="wrap"><span class="mono">Ушаков 1935 · ЕГЭ по русскому языку · 2026</span>' +
+    '<span class="mono">Данные: словники ФИПИ · Прогресс хранится в вашем браузере</span></div>';
+  document.body.appendChild(f);
+}

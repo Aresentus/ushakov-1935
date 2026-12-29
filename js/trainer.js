@@ -1,0 +1,128 @@
+"use strict";
+siteHeader(); siteFooter();
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const n = +params.get("n") || 4;
+  const mode = params.get("mode") || "train";
+  const topic = params.get("topic");
+  const tier = params.get("tier");
+  const modeName = { train: "Тренировка", time: "На время", blitz: "Блиц" }[mode] || "Тренировка";
+  const spec = await loadSpec();
+  const state = Store.load();
+  let tasks = await loadTasks(n);
+  if (topic) tasks = tasks.filter(t => t.topic === topic);
+  if (tier) tasks = tasks.filter(t => t.tier === tier);
+  tasks = shuffle(tasks).slice(0, 10);
+  const LIMIT = { time: 120, blitz: 30 }[mode] || 0;
+  const startPred = Engine.predict(spec, state);
+  let idx = 0, okCount = 0, timerId = null, left = 0, answered = false;
+  const label = $("#session-label");
+
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function tick() {
+    const t = $("#timer");
+    t.textContent = "⏱ " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+    t.classList.toggle("low", left <= 10);
+  }
+  function startTimer() {
+    stopTimer();
+    if (!LIMIT) { $("#timer").textContent = ""; return; }
+    left = LIMIT; tick();
+    timerId = setInterval(() => {
+      left--; tick();
+      if (left <= 0) { stopTimer(); if (!answered) submit(null, true); }
+    }, 1000);
+  }
+  function renderTask() {
+    answered = false;
+    const t = tasks[idx];
+    label.textContent = "№" + n + " · " + modeName + " · задание " + (idx + 1) + " из " + tasks.length;
+    const area = $("#task-area"); area.innerHTML = "";
+    const box = el("div", "task");
+    box.appendChild(el("p", "prompt", t.prompt));
+    if (n === 4) {
+      const ol = el("ol", "words");
+      t.items.forEach((it, i) => ol.appendChild(el("li", null, '<span class="idx">' + (i + 1) + '</span>' + it.word)));
+      box.appendChild(ol);
+    } else {
+      const ol = el("ol", "sent");
+      t.items.forEach(it => ol.appendChild(el("li", null, it.text)));
+      box.appendChild(ol);
+    }
+    const row = el("div", "answer-row");
+    const input = el("input");
+    input.placeholder = n === 4 ? "Только цифры, например 24" : "Верное слово";
+    input.autocomplete = "off";
+    if (n === 4) {
+      input.inputMode = "numeric";
+      input.maxLength = 5;
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(0, 5);
+      });
+    } else {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^а-яёА-ЯЁ\- ]/g, "");
+      });
+    }
+    const btn = el("button", "btn acc", "Проверить");
+    const skip = el("button", "btn ghost", "Не знаю");
+    row.append(input, btn, skip);
+    box.appendChild(row);
+    const v = el("div"); v.id = "verdict"; box.appendChild(v);
+    const meta = el("div", "skill-delta");
+    meta.innerHTML = '<a href="' + t.source.url + '" target="_blank" rel="noopener">Источник: ' + t.source.label + '</a> · <a href="#" id="flag">⚑ ответ кажется неверным</a>';
+    box.appendChild(meta);
+    area.appendChild(box);
+    input.focus();
+    btn.onclick = () => submit(input.value, false);
+    skip.onclick = () => submit(null, false);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") submit(input.value, false); });
+    $("#flag").onclick = e => {
+      e.preventDefault();
+      const on = Store.toggleFlag(t.id);
+      $("#flag").textContent = on ? "⚑ помечено" : "⚑ ответ кажется неверным";
+    };
+    startTimer();
+  }
+  function submit(raw, timeout) {
+    if (answered) return;
+    answered = true; stopTimer();
+    const t = tasks[idx];
+    const ok = raw !== null && checkAnswer(t, raw);
+    if (ok) okCount++;
+    const before = t.skills.map(id => Store.skill(id).p);
+    Store.record(t, ok, mode);
+    const after = t.skills.map(id => Store.skill(id).p);
+    const v = $("#verdict");
+    const title = timeout ? "Время вышло" : ok ? "Верно" : "Неверно";
+    const shown = raw === null ? "—" : (n === 4 ? String(raw).replace(/\D/g, "") : normAnswer(raw));
+    v.className = "verdict " + (ok ? "ok" : "bad");
+    let html = '<div class="v-title">' + title + (ok ? "" : " · верный ответ: " + t.answer) + '</div>' +
+      '<div class="expl">Ваш ответ: ' + (shown || "—") + '</div>' +
+      '<div class="expl">' + t.explanation + '</div>' +
+      '<div class="skill-delta">' + t.skills.map((id, i) => {
+        const d = after[i] - before[i];
+        return spec.skills[id] + ': <span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "+" : "") + Math.round(d * 100) + '%</span>';
+      }).join(" · ") + '</div>';
+    v.innerHTML = html;
+    const row = el("div", "answer-row");
+    const next = el("button", "btn acc", idx + 1 < tasks.length ? "Следующее задание" : "Итоги сессии");
+    next.onclick = () => { idx++; if (idx < tasks.length) renderTask(); else end(); };
+    row.appendChild(next); v.appendChild(row);
+    const inp = $("#task-area input"); if (inp) inp.disabled = true;
+  }
+  function end() {
+    stopTimer(); $("#timer").textContent = ""; $("#task-area").innerHTML = "";
+    const endPred = Engine.predict(spec, Store.load());
+    const d = endPred.expectedTest - startPred.expectedTest;
+    $("#end-area").innerHTML = '<div class="task"><span class="mono">Сессия завершена</span>' +
+      '<h2 class="sec" style="margin-top:6px">' + okCount + " из " + tasks.length + '</h2>' +
+      '<p class="sub">Прогноз балла: ' + startPred.expectedTest + ' → ' + endPred.expectedTest + ' (' + (d >= 0 ? "+" : "") + d + ').</p>' +
+      '<p style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
+      '<a class="btn acc" href="trainer.html?n=' + n + '&mode=' + mode + '">Ещё сессия</a>' +
+      '<a class="btn" href="progress.html">Прогресс и прогноз</a>' +
+      '<a class="btn ghost" href="trainers.html">К тренажёрам</a></p></div>';
+  }
+  if (!tasks.length) { $("#task-area").innerHTML = '<div class="note">Заданий пока нет.</div>'; return; }
+  renderTask();
+})();

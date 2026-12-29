@@ -1,0 +1,109 @@
+# -*- coding: utf-8 -*-
+"""Генератор заданий 4 и 5 из официальных словников ФИПИ.
+Ответы корректны по построению: ударения берутся из словника,
+паронимы — из заранее размеченных предложений словарика паронимов."""
+import json
+import random
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+random.seed(1935)
+VOWELS = "аеёиоуыэюя"
+
+def stress_index(word):
+    for i, ch in enumerate(word):
+        if ch.lower() in VOWELS and ch.isupper():
+            return i
+    return None
+
+def vowel_positions(word):
+    return [i for i, ch in enumerate(word.lower()) if ch in VOWELS]
+
+def mark(word, pos):
+    w = word.lower()
+    return w[:pos] + w[pos].upper() + w[pos + 1:]
+
+def load(name):
+    return json.loads((ROOT / "data" / "source" / name).read_text(encoding="utf-8"))
+
+def gen4():
+    seen, words = set(), []
+    for w, g in load("slovnik.json"):
+        if w not in seen and stress_index(w) is not None and len(vowel_positions(w)) >= 2:
+            seen.add(w)
+            words.append((w, g))
+    pools = {
+        "easy": [x for x in words if x[1] in ("noun", "adj")],
+        "exam": [x for x in words if x[1] in ("noun", "verb")],
+        "hard": [x for x in words if x[1] in ("part", "deepr", "adv")],
+    }
+    skill_of = {"noun": "s4-noun", "verb": "s4-verb"}
+    tasks, n = [], 0
+    for tier, pool in pools.items():
+        for _ in range(20):
+            if tier == "hard":
+                picks = random.sample(pool, 3) + random.sample(
+                    [x for x in words if x[1] in ("noun", "verb")], 2)
+            else:
+                picks = random.sample(pool, 5)
+            random.shuffle(picks)
+            k = random.choice([2, 3])
+            correct_idx = set(random.sample(range(5), k))
+            items, skills = [], set()
+            for i, (w, g) in enumerate(picks):
+                true_pos = stress_index(w)
+                if i in correct_idx:
+                    shown = mark(w, true_pos)
+                else:
+                    alt = [p for p in vowel_positions(w) if p != true_pos]
+                    shown = mark(w, random.choice(alt))
+                items.append({"word": shown, "correct": i in correct_idx})
+                skills.add(skill_of.get(g, "s4-other"))
+            n += 1
+            answer = "".join(str(i + 1) for i in sorted(correct_idx))
+            tasks.append({
+                "id": f"t4-{n:03d}", "number": 4, "topic": "t4", "tier": tier,
+                "skills": sorted(skills),
+                "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+                "items": items, "answer": answer,
+                "explanation": "Верные ударения: " + ", ".join(w for w, _ in picks) + ". Заглавная буква обозначает ударный гласный.",
+                "source": {"label": "Орфоэпический словник ФИПИ", "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"},
+            })
+    return tasks
+
+def gen5():
+    templates = load("paronimy.json")
+    tasks, n = [], 0
+    for tier in ("easy", "exam", "hard"):
+        pool = [t for t in templates if t["tier"] == tier]
+        for _ in range(12):
+            picks = random.sample(pool, 5)
+            bad = random.randrange(5)
+            items, skills = [], set()
+            for i, t in enumerate(picks):
+                word = t["wrong"] if i == bad else t["correct"]
+                items.append({"text": t["text"].replace("___", "<b>" + word + "</b>")})
+                skills.add(t["skill"])
+            n += 1
+            t = picks[bad]
+            tasks.append({
+                "id": f"t5-{n:03d}", "number": 5, "topic": "t5", "tier": tier,
+                "skills": sorted(skills),
+                "prompt": "В одном из приведённых ниже предложений НЕВЕРНО употреблено выделенное слово. Исправьте лексическую ошибку, подобрав к выделенному слову пароним. Запишите подобранное слово.",
+                "items": items, "answer": t["correct"],
+                "explanation": t["note"] + " Верное слово: " + t["correct"] + ".",
+                "source": {"label": "Словарик паронимов ФИПИ", "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"},
+            })
+    return tasks
+
+def main():
+    out = ROOT / "data" / "tasks"
+    out.mkdir(parents=True, exist_ok=True)
+    for num, gen in ((4, gen4), (5, gen5)):
+        tasks = gen()
+        (out / f"{num}.json").write_text(
+            json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"task {num}: {len(tasks)}")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,2341 @@
+[
+ {
+  "id": "t4-001",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "мозаИчный",
+    "correct": true
+   },
+   {
+    "word": "бУхгалтеров",
+    "correct": false
+   },
+   {
+    "word": "квартАл",
+    "correct": true
+   },
+   {
+    "word": "приданоЕ",
+    "correct": false
+   },
+   {
+    "word": "тортЫ",
+    "correct": false
+   }
+  ],
+  "answer": "13",
+  "explanation": "Верные ударения: мозаИчный, бухгАлтеров, квартАл, придАное, тОрты. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-002",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "катАлог",
+    "correct": false
+   },
+   {
+    "word": "крЕмень",
+    "correct": false
+   },
+   {
+    "word": "нЕдруг",
+    "correct": true
+   },
+   {
+    "word": "лыжнЯ",
+    "correct": true
+   },
+   {
+    "word": "шарфЫ",
+    "correct": false
+   }
+  ],
+  "answer": "34",
+  "explanation": "Верные ударения: каталОг, кремЕнь, нЕдруг, лыжнЯ, шАрфы. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-003",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "статУя",
+    "correct": false
+   },
+   {
+    "word": "катАлог",
+    "correct": false
+   },
+   {
+    "word": "бухгАлтеров",
+    "correct": true
+   },
+   {
+    "word": "партЕр",
+    "correct": true
+   },
+   {
+    "word": "дефИс",
+    "correct": true
+   }
+  ],
+  "answer": "345",
+  "explanation": "Верные ударения: стАтуя, каталОг, бухгАлтеров, партЕр, дефИс. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-004",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "партЕр",
+    "correct": true
+   },
+   {
+    "word": "бантЫ",
+    "correct": false
+   },
+   {
+    "word": "пОртфель",
+    "correct": false
+   },
+   {
+    "word": "стАтуя",
+    "correct": true
+   },
+   {
+    "word": "вероисповеданиЕ",
+    "correct": false
+   }
+  ],
+  "answer": "14",
+  "explanation": "Верные ударения: партЕр, бАнты, портфЕль, стАтуя, вероисповЕдание. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-005",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "вероисповеданиЕ",
+    "correct": false
+   },
+   {
+    "word": "средствА",
+    "correct": false
+   },
+   {
+    "word": "местностЕй",
+    "correct": false
+   },
+   {
+    "word": "цемЕнт",
+    "correct": true
+   },
+   {
+    "word": "вернА",
+    "correct": true
+   }
+  ],
+  "answer": "45",
+  "explanation": "Верные ударения: вероисповЕдание, срЕдства, мЕстностей, цемЕнт, вернА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-006",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "лОктя",
+    "correct": true
+   },
+   {
+    "word": "жалюзИ",
+    "correct": true
+   },
+   {
+    "word": "квАртал",
+    "correct": false
+   },
+   {
+    "word": "нефтепровОд",
+    "correct": true
+   },
+   {
+    "word": "Еретик",
+    "correct": false
+   }
+  ],
+  "answer": "124",
+  "explanation": "Верные ударения: лОктя, жалюзИ, квартАл, нефтепровОд, еретИк. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-007",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "Эксперт",
+    "correct": false
+   },
+   {
+    "word": "иксЫ",
+    "correct": false
+   },
+   {
+    "word": "тОрты",
+    "correct": true
+   },
+   {
+    "word": "сОсредоточение",
+    "correct": false
+   },
+   {
+    "word": "кремнЯ",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: экспЕрт, Иксы, тОрты, сосредотОчение, кремнЯ. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-008",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "шофЁр",
+    "correct": true
+   },
+   {
+    "word": "срЕдства",
+    "correct": true
+   },
+   {
+    "word": "кОрысть",
+    "correct": false
+   },
+   {
+    "word": "водОпровод",
+    "correct": false
+   },
+   {
+    "word": "статуЯ",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: шофЁр, срЕдства, корЫсть, водопровОд, стАтуя. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-009",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "лЕкторов",
+    "correct": true
+   },
+   {
+    "word": "лОктей",
+    "correct": false
+   },
+   {
+    "word": "диспансЕр",
+    "correct": true
+   },
+   {
+    "word": "красивЕе",
+    "correct": false
+   },
+   {
+    "word": "партЕр",
+    "correct": true
+   }
+  ],
+  "answer": "135",
+  "explanation": "Верные ударения: лЕкторов, локтЕй, диспансЕр, красИвее, партЕр. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-010",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "оптовЫй",
+    "correct": false
+   },
+   {
+    "word": "прозорлИва",
+    "correct": true
+   },
+   {
+    "word": "нефтепровОд",
+    "correct": true
+   },
+   {
+    "word": "шАрфы",
+    "correct": true
+   },
+   {
+    "word": "лОктей",
+    "correct": false
+   }
+  ],
+  "answer": "234",
+  "explanation": "Верные ударения: оптОвый, прозорлИва, нефтепровОд, шАрфы, локтЕй. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-011",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "некрОлог",
+    "correct": false
+   },
+   {
+    "word": "средствА",
+    "correct": false
+   },
+   {
+    "word": "граждАнство",
+    "correct": true
+   },
+   {
+    "word": "свёклА",
+    "correct": false
+   },
+   {
+    "word": "вернА",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: некролОг, срЕдства, граждАнство, свЁкла, вернА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-012",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "новостЕй",
+    "correct": true
+   },
+   {
+    "word": "кУхонный",
+    "correct": true
+   },
+   {
+    "word": "дОсуг",
+    "correct": false
+   },
+   {
+    "word": "пОртфель",
+    "correct": false
+   },
+   {
+    "word": "прозОрлива",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: новостЕй, кУхонный, досУг, портфЕль, прозорлИва. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-013",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "бАнты",
+    "correct": true
+   },
+   {
+    "word": "тамОжня",
+    "correct": true
+   },
+   {
+    "word": "туфлЯ",
+    "correct": false
+   },
+   {
+    "word": "нЕнависть",
+    "correct": true
+   },
+   {
+    "word": "центнЕр",
+    "correct": false
+   }
+  ],
+  "answer": "124",
+  "explanation": "Верные ударения: бАнты, тамОжня, тУфля, нЕнависть, цЕнтнер. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-014",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "аЭропорты",
+    "correct": false
+   },
+   {
+    "word": "ловкА",
+    "correct": true
+   },
+   {
+    "word": "ненавИсть",
+    "correct": false
+   },
+   {
+    "word": "шАрфы",
+    "correct": true
+   },
+   {
+    "word": "дешевИзна",
+    "correct": true
+   }
+  ],
+  "answer": "245",
+  "explanation": "Верные ударения: аэропОрты, ловкА, нЕнависть, шАрфы, дешевИзна. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-015",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "Оптовый",
+    "correct": false
+   },
+   {
+    "word": "красИвее",
+    "correct": true
+   },
+   {
+    "word": "тортЫ",
+    "correct": false
+   },
+   {
+    "word": "сосредоточенИе",
+    "correct": false
+   },
+   {
+    "word": "докумЕнт",
+    "correct": true
+   }
+  ],
+  "answer": "25",
+  "explanation": "Верные ударения: оптОвый, красИвее, тОрты, сосредотОчение, докумЕнт. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-016",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "лыжнЯ",
+    "correct": true
+   },
+   {
+    "word": "сосредотОчение",
+    "correct": true
+   },
+   {
+    "word": "красИвее",
+    "correct": true
+   },
+   {
+    "word": "ненавИсть",
+    "correct": false
+   },
+   {
+    "word": "конусОв",
+    "correct": false
+   }
+  ],
+  "answer": "123",
+  "explanation": "Верные ударения: лыжнЯ, сосредотОчение, красИвее, нЕнависть, кОнусов. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-017",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "корЫсть",
+    "correct": true
+   },
+   {
+    "word": "средствА",
+    "correct": false
+   },
+   {
+    "word": "знАчимый",
+    "correct": true
+   },
+   {
+    "word": "газОпровод",
+    "correct": false
+   },
+   {
+    "word": "дОсуг",
+    "correct": false
+   }
+  ],
+  "answer": "13",
+  "explanation": "Верные ударения: корЫсть, срЕдства, знАчимый, газопровОд, досУг. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-018",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "лОвка",
+    "correct": false
+   },
+   {
+    "word": "цепОчка",
+    "correct": true
+   },
+   {
+    "word": "кОрысть",
+    "correct": false
+   },
+   {
+    "word": "вероисповЕдание",
+    "correct": true
+   },
+   {
+    "word": "грАжданство",
+    "correct": false
+   }
+  ],
+  "answer": "24",
+  "explanation": "Верные ударения: ловкА, цепОчка, корЫсть, вероисповЕдание, граждАнство. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-019",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "пОртфель",
+    "correct": false
+   },
+   {
+    "word": "красИвее",
+    "correct": true
+   },
+   {
+    "word": "докУмент",
+    "correct": false
+   },
+   {
+    "word": "мЕстностей",
+    "correct": true
+   },
+   {
+    "word": "тортЫ",
+    "correct": false
+   }
+  ],
+  "answer": "24",
+  "explanation": "Верные ударения: портфЕль, красИвее, докумЕнт, мЕстностей, тОрты. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-020",
+  "number": 4,
+  "topic": "t4",
+  "tier": "easy",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "недрУг",
+    "correct": false
+   },
+   {
+    "word": "мЕстностей",
+    "correct": true
+   },
+   {
+    "word": "ерЕтик",
+    "correct": false
+   },
+   {
+    "word": "оптОвый",
+    "correct": true
+   },
+   {
+    "word": "красивеЕ",
+    "correct": false
+   }
+  ],
+  "answer": "24",
+  "explanation": "Верные ударения: нЕдруг, мЕстностей, еретИк, оптОвый, красИвее. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-021",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "полИла",
+    "correct": false
+   },
+   {
+    "word": "начАть",
+    "correct": true
+   },
+   {
+    "word": "гналАсь",
+    "correct": true
+   },
+   {
+    "word": "повтОрит",
+    "correct": false
+   },
+   {
+    "word": "защемИть",
+    "correct": true
+   }
+  ],
+  "answer": "235",
+  "explanation": "Верные ударения: полилА, начАть, гналАсь, повторИт, защемИть. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-022",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "сиротЫ",
+    "correct": false
+   },
+   {
+    "word": "звонИт",
+    "correct": true
+   },
+   {
+    "word": "плОдоносить",
+    "correct": false
+   },
+   {
+    "word": "крАлась",
+    "correct": true
+   },
+   {
+    "word": "занялИ",
+    "correct": false
+   }
+  ],
+  "answer": "24",
+  "explanation": "Верные ударения: сирОты, звонИт, плодоносИть, крАлась, зАняли. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-023",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "щёлкАть",
+    "correct": false
+   },
+   {
+    "word": "защемИть",
+    "correct": true
+   },
+   {
+    "word": "зАнял",
+    "correct": true
+   },
+   {
+    "word": "намеренИе",
+    "correct": false
+   },
+   {
+    "word": "полИла",
+    "correct": false
+   }
+  ],
+  "answer": "23",
+  "explanation": "Верные ударения: щЁлкать, защемИть, зАнял, намЕрение, полилА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-024",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "назвалАсь",
+    "correct": true
+   },
+   {
+    "word": "новостЕй",
+    "correct": true
+   },
+   {
+    "word": "лилАсь",
+    "correct": true
+   },
+   {
+    "word": "шарфЫ",
+    "correct": false
+   },
+   {
+    "word": "опошлИть",
+    "correct": false
+   }
+  ],
+  "answer": "123",
+  "explanation": "Верные ударения: назвалАсь, новостЕй, лилАсь, шАрфы, опОшлить. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-025",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "дИспансер",
+    "correct": false
+   },
+   {
+    "word": "нАчали",
+    "correct": true
+   },
+   {
+    "word": "сОздала",
+    "correct": false
+   },
+   {
+    "word": "лилАсь",
+    "correct": true
+   },
+   {
+    "word": "прИнял",
+    "correct": true
+   }
+  ],
+  "answer": "245",
+  "explanation": "Верные ударения: диспансЕр, нАчали, создалА, лилАсь, прИнял. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-026",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "крЕмня",
+    "correct": false
+   },
+   {
+    "word": "шофЁр",
+    "correct": true
+   },
+   {
+    "word": "пАртер",
+    "correct": false
+   },
+   {
+    "word": "портфЕль",
+    "correct": true
+   },
+   {
+    "word": "защЕмить",
+    "correct": false
+   }
+  ],
+  "answer": "24",
+  "explanation": "Верные ударения: кремнЯ, шофЁр, партЕр, портфЕль, защемИть. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-027",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "Эксперт",
+    "correct": false
+   },
+   {
+    "word": "новостЕй",
+    "correct": true
+   },
+   {
+    "word": "влИлась",
+    "correct": false
+   },
+   {
+    "word": "нАчала",
+    "correct": false
+   },
+   {
+    "word": "столЯр",
+    "correct": true
+   }
+  ],
+  "answer": "25",
+  "explanation": "Верные ударения: экспЕрт, новостЕй, влилАсь, началА, столЯр. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-028",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "Облилась",
+    "correct": false
+   },
+   {
+    "word": "дОбралась",
+    "correct": false
+   },
+   {
+    "word": "нАчали",
+    "correct": true
+   },
+   {
+    "word": "влИлась",
+    "correct": false
+   },
+   {
+    "word": "некролОг",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: облилАсь, добралАсь, нАчали, влилАсь, некролОг. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-029",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "освЕдомится",
+    "correct": true
+   },
+   {
+    "word": "нАчал",
+    "correct": true
+   },
+   {
+    "word": "Еретик",
+    "correct": false
+   },
+   {
+    "word": "взЯла",
+    "correct": false
+   },
+   {
+    "word": "ногтЯ",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: освЕдомится, нАчал, еретИк, взялА, нОгтя. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-030",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "кранЫ",
+    "correct": false
+   },
+   {
+    "word": "Ободрить",
+    "correct": false
+   },
+   {
+    "word": "нАкренится",
+    "correct": false
+   },
+   {
+    "word": "озлОбить",
+    "correct": true
+   },
+   {
+    "word": "бралА",
+    "correct": true
+   }
+  ],
+  "answer": "45",
+  "explanation": "Верные ударения: крАны, ободрИть, накренИтся, озлОбить, бралА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-031",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "докумЕнт",
+    "correct": true
+   },
+   {
+    "word": "перелилА",
+    "correct": true
+   },
+   {
+    "word": "кАталог",
+    "correct": false
+   },
+   {
+    "word": "понялА",
+    "correct": true
+   },
+   {
+    "word": "снЯла",
+    "correct": false
+   }
+  ],
+  "answer": "124",
+  "explanation": "Верные ударения: докумЕнт, перелилА, каталОг, понялА, снялА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-032",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "отбЫла",
+    "correct": false
+   },
+   {
+    "word": "положИл",
+    "correct": true
+   },
+   {
+    "word": "бухгАлтеров",
+    "correct": true
+   },
+   {
+    "word": "назвалАсь",
+    "correct": true
+   },
+   {
+    "word": "воспринЯла",
+    "correct": false
+   }
+  ],
+  "answer": "234",
+  "explanation": "Верные ударения: отбылА, положИл, бухгАлтеров, назвалАсь, воспринялА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-033",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "взЯла",
+    "correct": false
+   },
+   {
+    "word": "щемИт",
+    "correct": true
+   },
+   {
+    "word": "пОвторит",
+    "correct": false
+   },
+   {
+    "word": "сорвалА",
+    "correct": true
+   },
+   {
+    "word": "нАделит",
+    "correct": false
+   }
+  ],
+  "answer": "24",
+  "explanation": "Верные ударения: взялА, щемИт, повторИт, сорвалА, наделИт. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-034",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "принЯть",
+    "correct": true
+   },
+   {
+    "word": "сверлИт",
+    "correct": true
+   },
+   {
+    "word": "местнОстей",
+    "correct": false
+   },
+   {
+    "word": "занЯла",
+    "correct": false
+   },
+   {
+    "word": "пОзвонит",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: принЯть, сверлИт, мЕстностей, занялА, позвонИт. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-035",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "квартАл",
+    "correct": true
+   },
+   {
+    "word": "лгАла",
+    "correct": false
+   },
+   {
+    "word": "шофЁр",
+    "correct": true
+   },
+   {
+    "word": "тУфля",
+    "correct": true
+   },
+   {
+    "word": "бородУ",
+    "correct": false
+   }
+  ],
+  "answer": "134",
+  "explanation": "Верные ударения: квартАл, лгалА, шофЁр, тУфля, бОроду. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-036",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "создалА",
+    "correct": true
+   },
+   {
+    "word": "бралАсь",
+    "correct": true
+   },
+   {
+    "word": "шарфЫ",
+    "correct": false
+   },
+   {
+    "word": "прибЫли",
+    "correct": false
+   },
+   {
+    "word": "Одолжить",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: создалА, бралАсь, шАрфы, прИбыли, одолжИть. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-037",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "тУфля",
+    "correct": true
+   },
+   {
+    "word": "звАла",
+    "correct": false
+   },
+   {
+    "word": "цепочкА",
+    "correct": false
+   },
+   {
+    "word": "прИбыла",
+    "correct": false
+   },
+   {
+    "word": "созЫв",
+    "correct": true
+   }
+  ],
+  "answer": "15",
+  "explanation": "Верные ударения: тУфля, звалА, цепОчка, прибылА, созЫв. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-038",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "каталОг",
+    "correct": true
+   },
+   {
+    "word": "влилАсь",
+    "correct": true
+   },
+   {
+    "word": "Обогнала",
+    "correct": false
+   },
+   {
+    "word": "понЯла",
+    "correct": false
+   },
+   {
+    "word": "оклЕить",
+    "correct": true
+   }
+  ],
+  "answer": "125",
+  "explanation": "Верные ударения: каталОг, влилАсь, обогналА, понялА, оклЕить. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-039",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "нЕдуг",
+    "correct": false
+   },
+   {
+    "word": "убрАла",
+    "correct": false
+   },
+   {
+    "word": "срЕдства",
+    "correct": true
+   },
+   {
+    "word": "нЕкролог",
+    "correct": false
+   },
+   {
+    "word": "обзвонИт",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: недУг, убралА, срЕдства, некролОг, обзвонИт. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-040",
+  "number": 4,
+  "topic": "t4",
+  "tier": "exam",
+  "skills": [
+   "s4-noun"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "аэропОрты",
+    "correct": true
+   },
+   {
+    "word": "гражданствО",
+    "correct": false
+   },
+   {
+    "word": "центнЕр",
+    "correct": false
+   },
+   {
+    "word": "портфЕль",
+    "correct": true
+   },
+   {
+    "word": "сирОты",
+    "correct": true
+   }
+  ],
+  "answer": "145",
+  "explanation": "Верные ударения: аэропОрты, граждАнство, цЕнтнер, портфЕль, сирОты. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-041",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "начатЫй",
+    "correct": false
+   },
+   {
+    "word": "прожившИй",
+    "correct": false
+   },
+   {
+    "word": "заселЁнный",
+    "correct": true
+   },
+   {
+    "word": "локтЯ",
+    "correct": false
+   },
+   {
+    "word": "лгалА",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: нАчатый, прожИвший, заселЁнный, лОктя, лгалА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-042",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "нарвалА",
+    "correct": true
+   },
+   {
+    "word": "занятА",
+    "correct": true
+   },
+   {
+    "word": "взЯлась",
+    "correct": false
+   },
+   {
+    "word": "надолгО",
+    "correct": false
+   },
+   {
+    "word": "начАвший",
+    "correct": true
+   }
+  ],
+  "answer": "125",
+  "explanation": "Верные ударения: нарвалА, занятА, взялАсь, надОлго, начАвший. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-043",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "пОложить",
+    "correct": false
+   },
+   {
+    "word": "сОздав",
+    "correct": false
+   },
+   {
+    "word": "Иксы",
+    "correct": true
+   },
+   {
+    "word": "приручЁнный",
+    "correct": true
+   },
+   {
+    "word": "зАнята",
+    "correct": false
+   }
+  ],
+  "answer": "34",
+  "explanation": "Верные ударения: положИть, создАв, Иксы, приручЁнный, занятА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-044",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "позвАла",
+    "correct": false
+   },
+   {
+    "word": "зАнятый",
+    "correct": true
+   },
+   {
+    "word": "нанявшИйся",
+    "correct": false
+   },
+   {
+    "word": "портфЕль",
+    "correct": true
+   },
+   {
+    "word": "начАвший",
+    "correct": true
+   }
+  ],
+  "answer": "245",
+  "explanation": "Верные ударения: позвалА, зАнятый, нанЯвшийся, портфЕль, начАвший. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-045",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "гражданствО",
+    "correct": false
+   },
+   {
+    "word": "начАвшись",
+    "correct": true
+   },
+   {
+    "word": "Углублённый",
+    "correct": false
+   },
+   {
+    "word": "бухгалтЕров",
+    "correct": false
+   },
+   {
+    "word": "вОвремя",
+    "correct": true
+   }
+  ],
+  "answer": "25",
+  "explanation": "Верные ударения: граждАнство, начАвшись, углублЁнный, бухгАлтеров, вОвремя. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-046",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "вручИт",
+    "correct": true
+   },
+   {
+    "word": "обОдрённый",
+    "correct": false
+   },
+   {
+    "word": "довезЁнный",
+    "correct": true
+   },
+   {
+    "word": "ободрИтся",
+    "correct": true
+   },
+   {
+    "word": "нЕнадолго",
+    "correct": false
+   }
+  ],
+  "answer": "134",
+  "explanation": "Верные ударения: вручИт, ободрЁнный, довезЁнный, ободрИтся, ненадОлго. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-047",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "отозвАлась",
+    "correct": false
+   },
+   {
+    "word": "облегчЁнный",
+    "correct": true
+   },
+   {
+    "word": "мЕстностей",
+    "correct": true
+   },
+   {
+    "word": "сОздав",
+    "correct": false
+   },
+   {
+    "word": "зАнята",
+    "correct": false
+   }
+  ],
+  "answer": "23",
+  "explanation": "Верные ударения: отозвалАсь, облегчЁнный, мЕстностей, создАв, занятА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-048",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "клеИть",
+    "correct": false
+   },
+   {
+    "word": "воврЕмя",
+    "correct": false
+   },
+   {
+    "word": "закупОрив",
+    "correct": false
+   },
+   {
+    "word": "дОнизу",
+    "correct": true
+   },
+   {
+    "word": "одолжИть",
+    "correct": true
+   }
+  ],
+  "answer": "45",
+  "explanation": "Верные ударения: клЕить, вОвремя, закУпорив, дОнизу, одолжИть. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-049",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "снЯта",
+    "correct": false
+   },
+   {
+    "word": "довезённЫй",
+    "correct": false
+   },
+   {
+    "word": "зАнятый",
+    "correct": true
+   },
+   {
+    "word": "занялА",
+    "correct": true
+   },
+   {
+    "word": "запломбировАть",
+    "correct": true
+   }
+  ],
+  "answer": "345",
+  "explanation": "Верные ударения: снятА, довезЁнный, зАнятый, занялА, запломбировАть. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-050",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "Отдав",
+    "correct": false
+   },
+   {
+    "word": "углублЁнный",
+    "correct": true
+   },
+   {
+    "word": "загнутЫй",
+    "correct": false
+   },
+   {
+    "word": "жАлюзи",
+    "correct": false
+   },
+   {
+    "word": "кОнусов",
+    "correct": true
+   }
+  ],
+  "answer": "25",
+  "explanation": "Верные ударения: отдАв, углублЁнный, зАгнутый, жалюзИ, кОнусов. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-051",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "лилАсь",
+    "correct": true
+   },
+   {
+    "word": "низведЁнный",
+    "correct": true
+   },
+   {
+    "word": "занятА",
+    "correct": true
+   },
+   {
+    "word": "облегчённЫй",
+    "correct": false
+   },
+   {
+    "word": "Обогнала",
+    "correct": false
+   }
+  ],
+  "answer": "123",
+  "explanation": "Верные ударения: лилАсь, низведЁнный, занятА, облегчЁнный, обогналА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-052",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "понявшИй",
+    "correct": false
+   },
+   {
+    "word": "прибЫв",
+    "correct": true
+   },
+   {
+    "word": "сверлИт",
+    "correct": true
+   },
+   {
+    "word": "загнутЫй",
+    "correct": false
+   },
+   {
+    "word": "Эксперт",
+    "correct": false
+   }
+  ],
+  "answer": "23",
+  "explanation": "Верные ударения: понЯвший, прибЫв, сверлИт, зАгнутый, экспЕрт. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-053",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "Облегчит",
+    "correct": false
+   },
+   {
+    "word": "принятЫй",
+    "correct": false
+   },
+   {
+    "word": "нАчатый",
+    "correct": true
+   },
+   {
+    "word": "нАдолго",
+    "correct": false
+   },
+   {
+    "word": "мЕстностей",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: облегчИт, прИнятый, нАчатый, надОлго, мЕстностей. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-054",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "снятА",
+    "correct": true
+   },
+   {
+    "word": "приручЁнный",
+    "correct": true
+   },
+   {
+    "word": "сОздав",
+    "correct": false
+   },
+   {
+    "word": "пломбИровать",
+    "correct": false
+   },
+   {
+    "word": "бантЫ",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: снятА, приручЁнный, создАв, пломбировАть, бАнты. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-055",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "прибылИ",
+    "correct": false
+   },
+   {
+    "word": "засветлО",
+    "correct": false
+   },
+   {
+    "word": "понЯв",
+    "correct": true
+   },
+   {
+    "word": "прожИвший",
+    "correct": true
+   },
+   {
+    "word": "Обогнала",
+    "correct": false
+   }
+  ],
+  "answer": "34",
+  "explanation": "Верные ударения: прИбыли, зАсветло, понЯв, прожИвший, обогналА. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-056",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "отдалА",
+    "correct": true
+   },
+   {
+    "word": "заселЁнный",
+    "correct": true
+   },
+   {
+    "word": "принятЫй",
+    "correct": false
+   },
+   {
+    "word": "довЕрху",
+    "correct": false
+   },
+   {
+    "word": "прИбыть",
+    "correct": false
+   }
+  ],
+  "answer": "12",
+  "explanation": "Верные ударения: отдалА, заселЁнный, прИнятый, дОверху, прибЫть. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-057",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "лИлась",
+    "correct": false
+   },
+   {
+    "word": "прИбыв",
+    "correct": false
+   },
+   {
+    "word": "поделЁнный",
+    "correct": true
+   },
+   {
+    "word": "сОзыв",
+    "correct": false
+   },
+   {
+    "word": "налИвший",
+    "correct": true
+   }
+  ],
+  "answer": "35",
+  "explanation": "Верные ударения: лилАсь, прибЫв, поделЁнный, созЫв, налИвший. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-058",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "довезЁнный",
+    "correct": true
+   },
+   {
+    "word": "Отбыла",
+    "correct": false
+   },
+   {
+    "word": "понявшИй",
+    "correct": false
+   },
+   {
+    "word": "лилАсь",
+    "correct": true
+   },
+   {
+    "word": "закУпорив",
+    "correct": true
+   }
+  ],
+  "answer": "145",
+  "explanation": "Верные ударения: довезЁнный, отбылА, понЯвший, лилАсь, закУпорив. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-059",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "пОнявший",
+    "correct": false
+   },
+   {
+    "word": "зАкупорив",
+    "correct": false
+   },
+   {
+    "word": "клЕить",
+    "correct": true
+   },
+   {
+    "word": "обнялАсь",
+    "correct": true
+   },
+   {
+    "word": "нАдолго",
+    "correct": false
+   }
+  ],
+  "answer": "34",
+  "explanation": "Верные ударения: понЯвший, закУпорив, клЕить, обнялАсь, надОлго. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ },
+ {
+  "id": "t4-060",
+  "number": 4,
+  "topic": "t4",
+  "tier": "hard",
+  "skills": [
+   "s4-noun",
+   "s4-other",
+   "s4-verb"
+  ],
+  "prompt": "Укажите варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук. Запишите номера ответов.",
+  "items": [
+   {
+    "word": "понЯть",
+    "correct": true
+   },
+   {
+    "word": "углублЁнный",
+    "correct": true
+   },
+   {
+    "word": "прИручённый",
+    "correct": false
+   },
+   {
+    "word": "довезЁнный",
+    "correct": true
+   },
+   {
+    "word": "диспАнсер",
+    "correct": false
+   }
+  ],
+  "answer": "124",
+  "explanation": "Верные ударения: понЯть, углублЁнный, приручЁнный, довезЁнный, диспансЕр. Заглавная буква обозначает ударный гласный.",
+  "source": {
+   "label": "Орфоэпический словник ФИПИ",
+   "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"
+  }
+ }
+]
