@@ -10,6 +10,9 @@ VOWELS = "аеёиоуыэюя"
 def load(p):
     return json.loads((ROOT / p).read_text(encoding="utf-8"))
 
+def yo(word):
+    return word.replace("ё", "е").replace("Ё", "Е")
+
 def true_pos(word):
     for i, ch in enumerate(word):
         if ch.lower() in VOWELS and ch.isupper():
@@ -23,13 +26,15 @@ def shown_pos(word):
     return None
 
 def check4():
-    slovnik = {w.lower(): w for w, g in load("data/source/slovnik.json")}
+    slovnik = {yo(w.lower()): yo(w) for w, g in load("data/source/slovnik.json")}
     tasks = load("data/tasks/4.json")
     errors = 0
     for t in tasks:
         correct = []
         for i, it in enumerate(t["items"]):
-            base = slovnik.get(it["word"].lower())
+            if "ё" in it["word"].lower():
+                print("Ё ПОДСКАЗЫВАЕТ ОТВЕТ:", t["id"], it["word"]); errors += 1
+            base = slovnik.get(yo(it["word"].lower()))
             if base is None:
                 print("НЕТ В СЛОВНИКЕ:", t["id"], it["word"]); errors += 1; continue
             if shown_pos(it["word"]) == true_pos(base):
@@ -51,11 +56,16 @@ def check5():
     for t in tasks:
         bad_items = [it for it in t["items"] if "<b>" + t["answer"] + "</b>" not in it["text"]]
         wrong_words = []
+        pairs = []
         for it in t["items"]:
             w = it["text"].split("<b>")[1].split("</b>")[0]
             cands = [tp for tp in by_wrong.get(w, []) if tp["text"].replace("___", "<b>" + w + "</b>") == it["text"]]
+            pairs += [tp["pair"] for tp in templates
+                      if it["text"] in (tp["text"].replace("___", "<b>" + tp[k] + "</b>") for k in ("correct", "wrong"))][:1]
             if cands:
                 wrong_words.append((w, cands[0]["correct"]))
+        if len(set(pairs)) != 5:
+            print("ПОВТОР ПАРЫ:", t["id"], pairs); errors += 1
         if len(wrong_words) != 1:
             print("НЕ РОВНО ОДНО НЕВЕРНОЕ СЛОВО:", t["id"], wrong_words); errors += 1; continue
         if wrong_words[0][1] != t["answer"]:

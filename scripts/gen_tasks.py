@@ -57,6 +57,8 @@ def gen4():
                 else:
                     alt = [p for p in vowel_positions(w) if p != true_pos]
                     shown = mark(w, random.choice(alt))
+                # ё выдаёт ударение, поэтому в условии пишем е (в пояснении ё остаётся)
+                shown = shown.replace("ё", "е").replace("Ё", "Е")
                 items.append({"word": shown, "correct": i in correct_idx})
                 skills.add(skill_of.get(g, "s4-other"))
             n += 1
@@ -77,7 +79,11 @@ def gen5():
     for tier in ("easy", "exam", "hard"):
         pool = [t for t in templates if t["tier"] == tier]
         for _ in range(12):
-            picks = random.sample(pool, 5)
+            # в одном задании не должно быть двух предложений с одной парой
+            while True:
+                picks = random.sample(pool, 5)
+                if len({t["pair"] for t in picks}) == 5:
+                    break
             bad = random.randrange(5)
             items, skills = [], set()
             for i, t in enumerate(picks):
