@@ -11,6 +11,7 @@ function descFor(n) {
   if (n === 13) return "Слитное и раздельное написание НЕ. Выберите предложения с нужным написанием.";
   if (n === 14) return "Слитное, раздельное и дефисное написание слов.";
   if (n === 15) return "Одна и две Н в прилагательных, причастиях и наречиях.";
+  if (n === 16) return "Запятые при однородных членах и в сложносочинённом предложении.";
   return "Паронимы из словарика ФИПИ. Найдите неверно употреблённое слово и запишите верное.";
 }
 (async () => {
@@ -31,7 +32,7 @@ function descFor(n) {
   const route = $("#trainer-route");
   tracked.forEach(num => {
     const a = el("a", "route-node ready"); a.href = "#n" + num.n;
-    a.innerHTML = '<span class="dot">' + num.n + '</span><span class="route-title">' + ({ 4: "ударения", 5: "паронимы", 9: "корни", 10: "приставки", 11: "суффиксы", 12: "глаголы", 13: "НЕ", 14: "дефис", 15: "Н и НН" }[num.n] || num.name) + '</span>';
+    a.innerHTML = '<span class="dot">' + num.n + '</span><span class="route-title">' + ({ 4: "ударения", 5: "паронимы", 9: "корни", 10: "приставки", 11: "суффиксы", 12: "глаголы", 13: "НЕ", 14: "дефис", 15: "Н и НН", 16: "ССП" }[num.n] || num.name) + '</span>';
     route.appendChild(a);
   });
   const modesBox = $("#modes");

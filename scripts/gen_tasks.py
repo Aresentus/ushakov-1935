@@ -259,6 +259,37 @@ def gen15():
             })
     return tasks
 
+def gen16():
+    rnd = random.Random(16)
+    data = load("zapyatye16.json")
+    pools = {"easy": [s for s in data if s["level"] == 1], "exam": data,
+             "hard": [s for s in data if s["level"] == 2]}
+    tasks, n, seen = [], 0, set()
+    for tier, pool in pools.items():
+        made = 0
+        while made < 20:
+            k = rnd.choice([2, 2, 3])
+            yes = [s for s in pool if s["text"].count(",") == 1]
+            no = [s for s in pool if s["text"].count(",") != 1]
+            picks = rnd.sample(yes, k) + rnd.sample(no, 5 - k)
+            key = frozenset(s["text"] for s in picks)
+            if key in seen:
+                continue
+            seen.add(key)
+            rnd.shuffle(picks)
+            made += 1
+            n += 1
+            tasks.append({
+                "id": f"t16-{n:03d}", "number": 16, "topic": "t16", "tier": tier,
+                "skills": sorted({"s16-" + s["group"] for s in picks}),
+                "prompt": "Расставьте знаки препинания. Укажите предложения, в которых нужно поставить ОДНУ запятую. Запишите номера этих предложений.",
+                "items": [{"text": s["text"].replace(",", ""), "correct": s["text"].count(",") == 1} for s in picks],
+                "answer": "".join(str(i + 1) for i, s in enumerate(picks) if s["text"].count(",") == 1),
+                "explanation": "".join(f"<br>{i + 1}) {s['text']} — {s['note']}" for i, s in enumerate(picks)),
+                "source": {"label": "предложения сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+            })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -266,7 +297,7 @@ def main():
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
                      (12, lambda: gen_rows(12, "glagoly.json")),
-                     (13, gen13), (14, gen14), (15, gen15)):
+                     (13, gen13), (14, gen14), (15, gen15), (16, gen16)):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -131,6 +131,17 @@ def check15():
     print(f"Задание 15: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check16():
+    data = {s["text"].replace(",", ""): s["text"].count(",") for s in load("data/source/zapyatye16.json")}
+    tasks = load("data/tasks/16.json")
+    errors = 0
+    for t in tasks:
+        got = "".join(str(i + 1) for i, it in enumerate(t["items"]) if data[it["text"]] == 1)
+        if got != t["answer"]:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], got, "!=", t["answer"]); errors += 1
+    print(f"Задание 16: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

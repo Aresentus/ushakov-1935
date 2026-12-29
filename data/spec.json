@@ -32,7 +32,9 @@
   "s14-comp": "Частицы и сложные слова",
   "s15-adj": "Н и НН в прилагательных и существительных",
   "s15-part": "Н и НН в причастиях",
-  "s15-short": "Н и НН в кратких формах и наречиях"
+  "s15-short": "Н и НН в кратких формах и наречиях",
+  "s16-homog": "Запятые при однородных членах",
+  "s16-ssp": "Запятые в сложносочинённом предложении"
  },
  "topics": [
   {"id": "t4", "number": 4, "title": "Орфоэпический словник ФИПИ", "skills": ["s4-noun", "s4-verb", "s4-other"]},
@@ -43,7 +45,8 @@
   {"id": "t12", "number": 12, "title": "Окончания глаголов и суффиксы причастий", "skills": ["s12-end", "s12-part"]},
   {"id": "t13", "number": 13, "title": "Слитное и раздельное написание НЕ", "skills": ["s13-name", "s13-verb", "s13-other"]},
   {"id": "t14", "number": 14, "title": "Слитно, раздельно, через дефис", "skills": ["s14-union", "s14-adv", "s14-comp"]},
-  {"id": "t15", "number": 15, "title": "Н и НН", "skills": ["s15-adj", "s15-part", "s15-short"]}
+  {"id": "t15", "number": 15, "title": "Н и НН", "skills": ["s15-adj", "s15-part", "s15-short"]},
+  {"id": "t16", "number": 16, "title": "Однородные члены и сложносочинённое предложение", "skills": ["s16-homog", "s16-ssp"]}
  ],
  "numbers": [
   {"n": 1, "name": "Средства связи предложений в тексте", "weight": 1, "status": "soon"},
@@ -61,7 +64,7 @@
   {"n": 13, "name": "Правописание НЕ и НИ", "weight": 1, "status": "ready", "skills": ["s13-name", "s13-verb", "s13-other"], "topic": "t13"},
   {"n": 14, "name": "Слитное, дефисное, раздельное написание", "weight": 1, "status": "ready", "skills": ["s14-union", "s14-adv", "s14-comp"], "topic": "t14"},
   {"n": 15, "name": "-Н- и -НН- в суффиксах", "weight": 1, "status": "ready", "skills": ["s15-adj", "s15-part", "s15-short"], "topic": "t15"},
-  {"n": 16, "name": "Пунктуация: ССП и однородные члены", "weight": 1, "status": "soon"},
+  {"n": 16, "name": "Пунктуация: ССП и однородные члены", "weight": 1, "status": "ready", "skills": ["s16-homog", "s16-ssp"], "topic": "t16"},
   {"n": 17, "name": "Обособленные члены предложения", "weight": 1, "status": "soon"},
   {"n": 18, "name": "Вводные слова и обращения", "weight": 1, "status": "soon"},
   {"n": 19, "name": "Сложноподчинённое предложение", "weight": 1, "status": "soon"},
