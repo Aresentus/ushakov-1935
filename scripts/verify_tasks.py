@@ -73,6 +73,19 @@ def check5():
     print(f"Задание 5: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check9():
+    words = load("data/source/korni.json")
+    by_gap = {w["word"][:w["word"].index("[")] + ".." + w["word"][w["word"].index("]") + 1:]: w["word"][w["word"].index("[") + 1] for w in words}
+    tasks = load("data/tasks/9.json")
+    errors = 0
+    for t in tasks:
+        good = "".join(str(i + 1) for i, it in enumerate(t["items"])
+                       if len({by_gap[x] for x in it["text"].split(", ")}) == 1)
+        if good != t["answer"]:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], good, "!=", t["answer"]); errors += 1
+    print(f"Задание 9: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5()
+    e = check4() + check5() + check9()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

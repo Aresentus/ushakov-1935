@@ -40,9 +40,9 @@ siteHeader(); siteFooter();
     const area = $("#task-area"); area.innerHTML = "";
     const box = el("div", "task");
     box.appendChild(el("p", "prompt", t.prompt));
-    if (n === 4) {
+    if (n !== 5) {
       const ol = el("ol", "words");
-      t.items.forEach((it, i) => ol.appendChild(el("li", null, '<span class="idx">' + (i + 1) + '</span>' + it.word)));
+      t.items.forEach((it, i) => ol.appendChild(el("li", null, '<span class="idx">' + (i + 1) + '</span>' + (it.word || it.text))));
       box.appendChild(ol);
     } else {
       const ol = el("ol", "sent");
@@ -51,9 +51,9 @@ siteHeader(); siteFooter();
     }
     const row = el("div", "answer-row");
     const input = el("input");
-    input.placeholder = n === 4 ? "Только цифры, например 24" : "Верное слово";
+    input.placeholder = n !== 5 ? "Только цифры, например 24" : "Верное слово";
     input.autocomplete = "off";
-    if (n === 4) {
+    if (n !== 5) {
       input.inputMode = "numeric";
       input.maxLength = 5;
       input.addEventListener("input", () => {
@@ -95,7 +95,7 @@ siteHeader(); siteFooter();
     const after = t.skills.map(id => Store.skill(id).p);
     const v = $("#verdict");
     const title = timeout ? "Время вышло" : ok ? "Верно" : "Неверно";
-    const shown = raw === null ? "—" : (n === 4 ? String(raw).replace(/\D/g, "") : normAnswer(raw));
+    const shown = raw === null ? "—" : (n !== 5 ? String(raw).replace(/\D/g, "") : normAnswer(raw));
     v.className = "verdict " + (ok ? "ok" : "bad");
     let html = '<div class="v-title">' + title + (ok ? "" : " · верный ответ: " + t.answer) + '</div>' +
       '<div class="expl">Ваш ответ: ' + (shown || "—") + '</div>' +

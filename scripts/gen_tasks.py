@@ -4,6 +4,7 @@
 паронимы — из заранее размеченных предложений словарика паронимов."""
 import json
 import random
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,10 +103,62 @@ def gen5():
             })
     return tasks
 
+def gen9():
+    rnd = random.Random(9)
+    words = load("korni.json")
+    letter = lambda x: x["word"][x["word"].index("[") + 1]
+    pools = {"easy": [w for w in words if w["level"] == 1], "exam": words,
+             "hard": [w for w in words if w["level"] == 2]}
+    tasks, n, seen = [], 0, set()
+    for tier, pool in pools.items():
+        by = {}
+        for w in pool:
+            by.setdefault(letter(w), []).append(w)
+        big = [c for c in by if len(by[c]) >= 3]
+        made = 0
+        while made < 20:
+            k = rnd.choice([2, 3, 3, 4])
+            good = set(rnd.sample(range(5), k))
+            used, rows = set(), []
+            for i in range(5):
+                c = rnd.choice(big)
+                free = [w for w in by[c] if w["word"] not in used]
+                if i in good:
+                    if len(free) < 3:
+                        break
+                    row = rnd.sample(free, 3)
+                else:
+                    # ловушка: две буквы совпадают, третья другая
+                    other = [w for w in pool if letter(w) != c and w["word"] not in used]
+                    row = rnd.sample(free, min(2, len(free))) + [rnd.choice(other)]
+                    if len(row) < 3:
+                        break
+                    rnd.shuffle(row)
+                used.update(w["word"] for w in row)
+                rows.append(row)
+            key = frozenset(used)
+            if len(rows) < 5 or key in seen:
+                continue
+            seen.add(key)
+            made += 1
+            n += 1
+            gap = lambda w: re.sub(r"\[.\]", "..", w["word"])
+            full = lambda w: re.sub(r"\[(.)\]", lambda m: "<b>" + m[1] + "</b>", w["word"])
+            tasks.append({
+                "id": f"t9-{n:03d}", "number": 9, "topic": "t9", "tier": tier,
+                "skills": sorted({"s9-" + w["group"] for r in rows for w in r}),
+                "prompt": "Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Запишите номера ответов.",
+                "items": [{"text": ", ".join(gap(w) for w in r), "correct": i in good} for i, r in enumerate(rows)],
+                "answer": "".join(str(i + 1) for i in sorted(good)),
+                "explanation": "".join("<br>" + str(i + 1) + ") " + "; ".join(full(w) + " (" + w["note"] + ")" for w in r) for i, r in enumerate(rows)),
+                "source": {"label": "список слов сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+            })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
-    for num, gen in ((4, gen4), (5, gen5)):
+    for num, gen in ((4, gen4), (5, gen5), (9, gen9)):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

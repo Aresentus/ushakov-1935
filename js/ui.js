@@ -21,7 +21,7 @@ function normAnswer(s) {
   return String(s).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 }
 function checkAnswer(task, raw) {
-  if (task.number === 4) {
+  if (task.number !== 5) {
     const digits = [...new Set(String(raw).replace(/\D/g, "").split(""))].sort().join("");
     return digits === task.answer;
   }
