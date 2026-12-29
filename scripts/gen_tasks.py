@@ -103,9 +103,10 @@ def gen5():
             })
     return tasks
 
-def gen9():
-    rnd = random.Random(9)
-    words = load("korni.json")
+def gen_rows(num, source):
+    """Задания с рядами слов: выбрать ряды с одной пропущенной буквой."""
+    rnd = random.Random(num)
+    words = load(source)
     letter = lambda x: x["word"][x["word"].index("[") + 1]
     pools = {"easy": [w for w in words if w["level"] == 1], "exam": words,
              "hard": [w for w in words if w["level"] == 2]}
@@ -145,8 +146,8 @@ def gen9():
             gap = lambda w: re.sub(r"\[.\]", "..", w["word"])
             full = lambda w: re.sub(r"\[(.)\]", lambda m: "<b>" + m[1] + "</b>", w["word"])
             tasks.append({
-                "id": f"t9-{n:03d}", "number": 9, "topic": "t9", "tier": tier,
-                "skills": sorted({"s9-" + w["group"] for r in rows for w in r}),
+                "id": f"t{num}-{n:03d}", "number": num, "topic": f"t{num}", "tier": tier,
+                "skills": sorted({f"s{num}-" + w["group"] for r in rows for w in r}),
                 "prompt": "Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Запишите номера ответов.",
                 "items": [{"text": ", ".join(gap(w) for w in r), "correct": i in good} for i, r in enumerate(rows)],
                 "answer": "".join(str(i + 1) for i in sorted(good)),
@@ -158,7 +159,8 @@ def gen9():
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
-    for num, gen in ((4, gen4), (5, gen5), (9, gen9)):
+    for num, gen in ((4, gen4), (5, gen5), (9, lambda: gen_rows(9, "korni.json")),
+                     (10, lambda: gen_rows(10, "pristavki.json"))):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")
