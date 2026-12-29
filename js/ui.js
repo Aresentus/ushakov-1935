@@ -54,6 +54,6 @@ function siteHeader() {
 function siteFooter() {
   const f = el("footer", "site");
   f.innerHTML = '<div class="wrap"><span class="mono">Ушаков 1935 · ЕГЭ по русскому языку · 2026</span>' +
-    '<span class="mono">Данные: словники ФИПИ · Прогресс хранится в вашем браузере</span></div>';
+    '<span class="mono">Источник указан под заданием · Прогресс хранится в вашем браузере</span></div>';
   document.body.appendChild(f);
 }

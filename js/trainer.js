@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 siteHeader(); siteFooter();
 (async () => {
   const params = new URLSearchParams(location.search);
@@ -92,6 +92,7 @@ siteHeader(); siteFooter();
     if (ok) okCount++;
     const before = t.skills.map(id => Store.skill(id).p);
     Store.record(t, ok, mode);
+    Store.snapshot(spec, ok);
     const after = t.skills.map(id => Store.skill(id).p);
     const v = $("#verdict");
     const title = timeout ? "Время вышло" : ok ? "Верно" : "Неверно";

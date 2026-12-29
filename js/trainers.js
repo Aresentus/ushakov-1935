@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 siteHeader(); siteFooter();
 const MODES = [["train", "Тренировка"], ["time", "На время"], ["blitz", "Блиц"]];
 let mode = "train";
@@ -27,7 +27,7 @@ function descFor(n) {
   const route = $("#trainer-route");
   tracked.forEach(num => {
     const a = el("a", "route-node ready"); a.href = "#n" + num.n;
-    a.innerHTML = '<span class="dot">' + num.n + '</span><span class="route-title">' + num.name.replace(/^Правописание /, "") + '</span>';
+    a.innerHTML = '<span class="dot">' + num.n + '</span><span class="route-title">' + ({ 4: "ударения", 5: "паронимы", 9: "корни", 10: "приставки", 11: "суффиксы" }[num.n] || num.name) + '</span>';
     route.appendChild(a);
   });
   const modesBox = $("#modes");

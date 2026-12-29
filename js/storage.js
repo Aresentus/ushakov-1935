@@ -2,12 +2,12 @@
 const Store = {
   KEY: "ushakov1935.v1",
   data: null,
-  fresh() { return { skills: {}, numbers: {}, topics: {}, history: [], flags: [] }; },
+  fresh() { return { skills: {}, numbers: {}, topics: {}, history: [], flags: [], days: {} }; },
   load() {
     if (this.data) return this.data;
     try { this.data = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { this.data = null; }
     if (!this.data || typeof this.data !== "object") this.data = this.fresh();
-    for (const k of ["skills", "numbers", "topics", "history", "flags"])
+    for (const k of ["skills", "numbers", "topics", "history", "flags", "days"])
       if (!this.data[k]) this.data[k] = k === "history" || k === "flags" ? [] : {};
     return this.data;
   },
@@ -35,6 +35,23 @@ const Store = {
     if (task.topic) { const t = this.topic(task.topic); t.solved++; if (ok) t.correct++; }
     d.history.unshift({ ts: Date.now(), n: task.number, id: task.id, ok, mode });
     if (d.history.length > 500) d.history.length = 500;
+    this.save();
+  },
+  // дата по местному времени: ГГГГ-ММ-ДД
+  dayKey(ts) {
+    const d = new Date(ts), two = x => String(x).padStart(2, "0");
+    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  },
+  // снимок дня для будущей статистики; вызывать после record
+  snapshot(spec, ok) {
+    const d = this.load(), key = this.dayKey(Date.now());
+    const day = d.days[key] || (d.days[key] = { solved: 0, correct: 0 });
+    day.solved++; if (ok) day.correct++;
+    const p = Engine.predict(spec, d);
+    day.forecast = p.expectedTest; day.lo = p.lo; day.hi = p.hi;
+    day.primary = Math.round(p.expected * 100) / 100;
+    day.mastery = {};
+    spec.numbers.forEach(x => { if (x.skills) day.mastery[x.n] = Math.round(Engine.prob(spec, d, x.n) * 100) / 100; });
     this.save();
   },
   toggleFlag(id) {

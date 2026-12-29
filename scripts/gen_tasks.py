@@ -160,7 +160,8 @@ def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
     for num, gen in ((4, gen4), (5, gen5), (9, lambda: gen_rows(9, "korni.json")),
-                     (10, lambda: gen_rows(10, "pristavki.json"))):
+                     (10, lambda: gen_rows(10, "pristavki.json")),
+                     (11, lambda: gen_rows(11, "suffiksy.json"))):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")
