@@ -190,6 +190,44 @@ def gen13():
             })
     return tasks
 
+def gen14():
+    rnd = random.Random(14)
+    data = load("slitno.json")
+    names = {"together": "СЛИТНО", "separate": "РАЗДЕЛЬНО", "hyphen": "ЧЕРЕЗ ДЕФИС"}
+    pools = {"easy": [s for s in data if s["level"] == 1], "exam": data,
+             "hard": [s for s in data if s["level"] == 2] + [s for s in data if s["level"] == 1][::2]}
+    tasks, n = [], 0
+    for tier, pool in pools.items():
+        for made in range(20):
+            mode = list(names)[made % 3]
+            yes = [s for s in pool if s["mode"] == mode]
+            no = [s for s in pool if s["mode"] != mode]
+            good = set(rnd.sample(range(5), rnd.choice([2, 2, 3])))
+            used, rows = set(), []
+            for i in range(5):
+                free = lambda lst: [s for s in lst if s["text"] not in used]
+                if i in good:
+                    pair = rnd.sample(free(yes), 2)
+                else:
+                    # ловушка: одно слово подходит, второе нет
+                    pair = [rnd.choice(free(no))]
+                    used.add(pair[0]["text"])
+                    pair.append(rnd.choice(free(yes if rnd.random() < 0.6 else no)))
+                    rnd.shuffle(pair)
+                used.update(s["text"] for s in pair)
+                rows.append(pair)
+            n += 1
+            tasks.append({
+                "id": f"t14-{n:03d}", "number": 14, "topic": "t14", "tier": tier,
+                "skills": sorted({"s14-" + s["group"] for p in rows for s in p}),
+                "prompt": f"Укажите варианты ответов, в которых все выделенные слова пишутся {names[mode]}. Запишите номера ответов.",
+                "items": [{"text": " ".join(s["text"] for s in p), "correct": i in good} for i, p in enumerate(rows)],
+                "answer": "".join(str(i + 1) for i in sorted(good)),
+                "explanation": "".join(f"<br>{i + 1}) " + "; ".join(s["word"] + " — " + names[s["mode"]].lower() + " (" + s["note"] + ")" for s in p) for i, p in enumerate(rows)),
+                "source": {"label": "предложения сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+            })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -197,7 +235,7 @@ def main():
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
                      (12, lambda: gen_rows(12, "glagoly.json")),
-                     (13, gen13)):
+                     (13, gen13), (14, gen14)):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

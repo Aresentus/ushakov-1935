@@ -99,6 +99,25 @@ def check13():
     print(f"Задание 13: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check14():
+    data = {s["text"]: s["mode"] for s in load("data/source/slitno.json")}
+    names = {"СЛИТНО": "together", "РАЗДЕЛЬНО": "separate", "ЧЕРЕЗ ДЕФИС": "hyphen"}
+    tasks = load("data/tasks/14.json")
+    errors = 0
+    for t in tasks:
+        want = next(v for k, v in names.items() if "пишутся " + k in t["prompt"])
+        got = ""
+        for i, it in enumerate(t["items"]):
+            modes = [m for text, m in data.items() if text in it["text"]]
+            if len(modes) != 2:
+                print("НЕ РАЗОБРАН РЯД:", t["id"], it["text"]); errors += 1
+            if modes == [want, want]:
+                got += str(i + 1)
+        if got != t["answer"]:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], got, "!=", t["answer"]); errors += 1
+    print(f"Задание 14: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")
