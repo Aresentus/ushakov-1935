@@ -12,6 +12,24 @@ function descFor(n) {
 (async () => {
   const spec = await loadSpec();
   const state = Store.load();
+  const pred = Engine.predict(spec, state);
+  const tracked = spec.numbers.filter(num => num.status === "ready");
+  const solved = tracked.reduce((a, num) => a + ((state.numbers[num.n] || {}).solved || 0), 0);
+  const right = tracked.reduce((a, num) => a + ((state.numbers[num.n] || {}).correct || 0), 0);
+  $("#trainer-forecast").innerHTML = '<span class="label">Прогноз тестового балла</span>' +
+    '<div class="forecast-number"><strong>' + pred.expectedTest + '</strong><span>из 100<br>сейчас</span></div>' +
+    '<div class="meta">диапазон <b>' + pred.lo + '–' + pred.hi + '</b> · ' + pred.expected.toFixed(1) + ' первичных</div>' +
+    '<div class="forecast-scale"><b style="left:' + pred.lo + '%;width:' + Math.max(2, pred.hi - pred.lo) + '%"></b><i style="left:' + pred.expectedTest + '%"></i></div>';
+  $("#trainer-stats").innerHTML = '<div class="stat-cell"><span class="label">Номера готовы</span><strong>' + tracked.length + '</strong><small>из ' + spec.numbers.length + '</small></div>' +
+    '<div class="stat-cell"><span class="label">Решено</span><strong>' + solved + '</strong><small>ответов в тренажёрах</small></div>' +
+    '<div class="stat-cell"><span class="label">Точность</span><strong>' + (solved ? pct(right / solved) : '—') + '</strong><small>' + right + ' верных ответов</small></div>' +
+    '<div class="stat-cell"><span class="label">Ступени темы</span><strong>3</strong><small>подготовка · ЕГЭ · сложнее</small></div>';
+  const route = $("#trainer-route");
+  tracked.forEach(num => {
+    const a = el("a", "route-node ready"); a.href = "#n" + num.n;
+    a.innerHTML = '<span class="dot">' + num.n + '</span><span class="route-title">' + num.name.replace(/^Правописание /, "") + '</span>';
+    route.appendChild(a);
+  });
   const modesBox = $("#modes");
   MODES.forEach(([id, label], i) => {
     const b = el("button", "chip" + (i === 0 ? " on" : ""), label);
@@ -28,17 +46,18 @@ function descFor(n) {
     spec.numbers.forEach(num => {
       const st = state.numbers[num.n] || { solved: 0, correct: 0 };
       const ready = num.status === "ready";
-      const card = el("div", "card" + (ready ? "" : " soon"));
+      const card = el("div", "card" + (ready ? " ready-card" : " soon"));
+      card.id = "n" + num.n;
       card.appendChild(el("span", "num", "№ " + num.n + (num.weight > 1 ? " · " + num.weight + " балла" : "")));
       card.appendChild(el("h3", null, num.name));
       card.appendChild(el("p", "desc", ready ? descFor(num.n) : "Тренажёр подключается по мере наполнения."));
-      card.appendChild(el("div", "stat", "Решено " + st.solved + " · Верно " + (st.solved ? pct(st.correct / st.solved) : "—")));
+      card.appendChild(el("div", "metric-line", "<span>Решено " + st.solved + "</span><span>Верно " + (st.solved ? pct(st.correct / st.solved) : "—") + "</span>"));
       const row = el("div", "row");
       if (ready) {
         const a = el("a", "btn acc sm", "Начать · " + MODES.find(m => m[0] === mode)[1]);
         a.href = "trainer.html?n=" + num.n + "&mode=" + mode;
         row.appendChild(a);
-        const t = el("a", "btn sm", "Темы"); t.href = "topics.html#n" + num.n;
+        const t = el("a", "btn mint sm", "Темы"); t.href = "topics.html#n" + num.n;
         row.appendChild(t);
       } else {
         const b = el("button", "btn sm", "Скоро"); b.disabled = true;

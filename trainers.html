@@ -8,13 +8,19 @@
 </head>
 <body>
 <main class="wrap">
-  <section class="hero" style="padding-bottom:0">
-    <span class="mono">Задания всех номеров ЕГЭ</span>
-    <h1 class="big">Тренажёры</h1>
-    <p class="sub">Тренировка — без таймера, с разбором после каждого ответа. На время — 2 минуты на задание. Блиц — 30 секунд. Решения двигают навыки и прогноз балла.</p>
+  <section class="hero-dashboard">
+    <div class="hero-copy">
+      <span class="mono">ЕГЭ · русский язык · задания 1–26</span>
+      <h1 class="big">Тренировка<br>по номерам</h1>
+      <p class="sub">Выберите номер, решите задачу и сразу посмотрите разбор. Каждый ответ обновляет навыки и прогноз.</p>
+    </div>
+    <aside class="forecast-panel" id="trainer-forecast"></aside>
   </section>
+  <div class="stat-strip" id="trainer-stats"></div>
+  <div class="section-head"><div><span class="eyebrow">Маршрут</span><h2 class="sec">Готовые номера</h2></div><p>Переходите к теме или откройте нужный тренажёр.</p></div>
+  <div class="route-map" id="trainer-route"></div>
   <div class="chips" id="modes"></div>
-  <div class="grid" id="cards"></div>
+  <div class="trainer-grid" id="cards"></div>
 </main>
 <script src="js/ui.js"></script>
 <script src="js/storage.js"></script>
