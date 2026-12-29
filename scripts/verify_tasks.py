@@ -142,6 +142,18 @@ def check16():
     print(f"Задание 16: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check_marks(num, source):
+    data = [s["text"] for s in load("data/source/" + source)]
+    tasks = load(f"data/tasks/{num}.json")
+    errors = 0
+    for t, text in zip(tasks, data):
+        marks = re.findall("[,^]", text)
+        want = "".join(str(i) for i, m in enumerate(marks, 1) if m == ",")
+        if want != t["answer"] or len(marks) > 5:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], want, "!=", t["answer"]); errors += 1
+    print(f"Задание {num}: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json")
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

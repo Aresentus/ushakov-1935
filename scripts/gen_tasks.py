@@ -290,6 +290,24 @@ def gen16():
             })
     return tasks
 
+def gen_marks(num, source):
+    """Одно предложение с пронумерованными позициями: выбрать, где нужны запятые."""
+    tasks = []
+    for n, s in enumerate(load(source), 1):
+        marks = re.findall("[,^]", s["text"])
+        counter = iter(range(1, len(marks) + 1))
+        shown = re.sub("[,^]", lambda m: f" <b>({next(counter)})</b>", s["text"])
+        answer = "".join(str(i) for i, m in enumerate(marks, 1) if m == ",")
+        tasks.append({
+            "id": f"t{num}-{n:03d}", "number": num, "topic": f"t{num}",
+            "tier": ["easy", "exam", "hard"][s["level"] - 1], "skills": [f"s{num}-" + s["group"]],
+            "prompt": "Расставьте знаки препинания: укажите все цифры, на месте которых должны стоять запятые.<br><br>" + shown,
+            "items": [], "answer": answer,
+            "explanation": "<br>" + s["text"].replace("^", ""),
+            "source": {"label": "предложения сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+        })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -297,7 +315,9 @@ def main():
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
                      (12, lambda: gen_rows(12, "glagoly.json")),
-                     (13, gen13), (14, gen14), (15, gen15), (16, gen16)):
+                     (13, gen13), (14, gen14), (15, gen15), (16, gen16),
+                     (17, lambda: gen_marks(17, "obosoblenie.json")),
+                     (18, lambda: gen_marks(18, "vvodnye.json"))):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")
