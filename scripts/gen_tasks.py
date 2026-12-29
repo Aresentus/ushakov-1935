@@ -156,13 +156,48 @@ def gen_rows(num, source):
             })
     return tasks
 
+def gen13():
+    rnd = random.Random(13)
+    data = load("ne.json")
+    pools = {"easy": [s for s in data if s["level"] == 1], "exam": data,
+             "hard": [s for s in data if s["level"] == 2]}
+    tasks, n, seen = [], 0, set()
+    word = lambda s: re.search(r"\(НЕ\)(?:(?:У|С) )?[А-ЯЁ]+", s["text"])[0]
+    for tier, pool in pools.items():
+        made = 0
+        while made < 20:
+            together = made % 2 == 0
+            k = rnd.choice([2, 3, 3])
+            yes = [s for s in pool if s["together"] == together]
+            no = [s for s in pool if s["together"] != together]
+            picks = rnd.sample(yes, k) + rnd.sample(no, 5 - k)
+            key = (together, frozenset(s["text"] for s in picks))
+            if key in seen or len({word(s) for s in picks}) < 5:
+                continue
+            seen.add(key)
+            rnd.shuffle(picks)
+            made += 1
+            n += 1
+            mode = "СЛИТНО" if together else "РАЗДЕЛЬНО"
+            tasks.append({
+                "id": f"t13-{n:03d}", "number": 13, "topic": "t13", "tier": tier,
+                "skills": sorted({"s13-" + s["group"] for s in picks}),
+                "prompt": f"Укажите варианты ответов, в которых НЕ с выделенным словом пишется {mode}. Запишите номера ответов.",
+                "items": [{"text": s["text"].replace(word(s), "<b>" + word(s) + "</b>"), "correct": s["together"] == together} for s in picks],
+                "answer": "".join(str(i + 1) for i, s in enumerate(picks) if s["together"] == together),
+                "explanation": "".join(f"<br>{i + 1}) " + ("слитно" if s["together"] else "раздельно") + ": " + s["note"] for i, s in enumerate(picks)),
+                "source": {"label": "предложения сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+            })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
     for num, gen in ((4, gen4), (5, gen5), (9, lambda: gen_rows(9, "korni.json")),
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
-                     (12, lambda: gen_rows(12, "glagoly.json"))):
+                     (12, lambda: gen_rows(12, "glagoly.json")),
+                     (13, gen13)):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

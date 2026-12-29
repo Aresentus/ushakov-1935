@@ -86,6 +86,19 @@ def check_rows(num, source):
     print(f"Задание {num}: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check13():
+    data = {s["text"]: s["together"] for s in load("data/source/ne.json")}
+    tasks = load("data/tasks/13.json")
+    errors = 0
+    for t in tasks:
+        want = "СЛИТНО" in t["prompt"]
+        got = "".join(str(i + 1) for i, it in enumerate(t["items"])
+                      if data[it["text"].replace("<b>", "").replace("</b>", "")] == want)
+        if got != t["answer"]:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], got, "!=", t["answer"]); errors += 1
+    print(f"Задание 13: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json")
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")
