@@ -155,5 +155,5 @@ def check_marks(num, source):
     return errors
 
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json")
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json")
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

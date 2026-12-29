@@ -317,7 +317,9 @@ def main():
                      (12, lambda: gen_rows(12, "glagoly.json")),
                      (13, gen13), (14, gen14), (15, gen15), (16, gen16),
                      (17, lambda: gen_marks(17, "obosoblenie.json")),
-                     (18, lambda: gen_marks(18, "vvodnye.json"))):
+                     (18, lambda: gen_marks(18, "vvodnye.json")),
+                     (19, lambda: gen_marks(19, "spp.json")),
+                     (20, lambda: gen_marks(20, "mnogochlen.json"))):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

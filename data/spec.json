@@ -39,7 +39,10 @@
   "s17-deepr": "Деепричастный оборот",
   "s17-other": "Приложения, уточнения и другие обособления",
   "s18-intro": "Вводные слова",
-  "s18-address": "Обращения"
+  "s18-address": "Обращения",
+  "s19-which": "Придаточные со словом «который» и другими союзными словами",
+  "s19-other": "Другие придаточные",
+  "s20-mix": "Сложное предложение с разными видами связи"
  },
  "topics": [
   {"id": "t4", "number": 4, "title": "Орфоэпический словник ФИПИ", "skills": ["s4-noun", "s4-verb", "s4-other"]},
@@ -53,7 +56,9 @@
   {"id": "t15", "number": 15, "title": "Н и НН", "skills": ["s15-adj", "s15-part", "s15-short"]},
   {"id": "t16", "number": 16, "title": "Однородные члены и сложносочинённое предложение", "skills": ["s16-homog", "s16-ssp"]},
   {"id": "t17", "number": 17, "title": "Обособленные члены предложения", "skills": ["s17-prich", "s17-deepr", "s17-other"]},
-  {"id": "t18", "number": 18, "title": "Вводные слова и обращения", "skills": ["s18-intro", "s18-address"]}
+  {"id": "t18", "number": 18, "title": "Вводные слова и обращения", "skills": ["s18-intro", "s18-address"]},
+  {"id": "t19", "number": 19, "title": "Сложноподчинённое предложение", "skills": ["s19-which", "s19-other"]},
+  {"id": "t20", "number": 20, "title": "Разные виды связи", "skills": ["s20-mix"]}
  ],
  "numbers": [
   {"n": 1, "name": "Средства связи предложений в тексте", "weight": 1, "status": "soon"},
@@ -74,8 +79,8 @@
   {"n": 16, "name": "Пунктуация: ССП и однородные члены", "weight": 1, "status": "ready", "skills": ["s16-homog", "s16-ssp"], "topic": "t16"},
   {"n": 17, "name": "Обособленные члены предложения", "weight": 1, "status": "ready", "skills": ["s17-prich", "s17-deepr", "s17-other"], "topic": "t17"},
   {"n": 18, "name": "Вводные слова и обращения", "weight": 1, "status": "ready", "skills": ["s18-intro", "s18-address"], "topic": "t18"},
-  {"n": 19, "name": "Сложноподчинённое предложение", "weight": 1, "status": "soon"},
-  {"n": 20, "name": "Сложное предложение с разными видами связи", "weight": 1, "status": "soon"},
+  {"n": 19, "name": "Сложноподчинённое предложение", "weight": 1, "status": "ready", "skills": ["s19-which", "s19-other"], "topic": "t19"},
+  {"n": 20, "name": "Сложное предложение с разными видами связи", "weight": 1, "status": "ready", "skills": ["s20-mix"], "topic": "t20"},
   {"n": 21, "name": "Пунктуационный анализ", "weight": 1, "status": "soon"},
   {"n": 22, "name": "Языковые средства выразительности", "weight": 2, "status": "soon"},
   {"n": 23, "name": "Смысловая и композиционная целостность текста", "weight": 1, "status": "soon"},
