@@ -1,4 +1,4 @@
-{
+﻿{
  "exam": "ЕГЭ 2026 · русский язык",
  "maxPrimary": 50,
  "testMax": 28,
@@ -18,13 +18,17 @@
   "s10-const": "Неизменяемые приставки",
   "s10-prepri": "Приставки пре- и при-",
   "s10-sign": "Разделительные ъ и ь",
-  "s10-yi": "Буквы ы и и после приставок"
+  "s10-yi": "Буквы ы и и после приставок",
+  "s11-noun": "Суффиксы существительных",
+  "s11-adj": "Суффиксы прилагательных",
+  "s11-verb": "Суффиксы глаголов и наречий"
  },
  "topics": [
   {"id": "t4", "number": 4, "title": "Орфоэпический словник ФИПИ", "skills": ["s4-noun", "s4-verb", "s4-other"]},
   {"id": "t5", "number": 5, "title": "Словарик паронимов ФИПИ", "skills": ["s5-noun", "s5-adj", "s5-verb"]},
   {"id": "t9", "number": 9, "title": "Гласные в корне", "skills": ["s9-prov", "s9-neprov", "s9-cher"]},
-  {"id": "t10", "number": 10, "title": "Приставки", "skills": ["s10-zs", "s10-const", "s10-prepri", "s10-sign", "s10-yi"]}
+  {"id": "t10", "number": 10, "title": "Приставки", "skills": ["s10-zs", "s10-const", "s10-prepri", "s10-sign", "s10-yi"]},
+  {"id": "t11", "number": 11, "title": "Суффиксы (кроме -Н-/-НН-)", "skills": ["s11-noun", "s11-adj", "s11-verb"]}
  ],
  "numbers": [
   {"n": 1, "name": "Средства связи предложений в тексте", "weight": 1, "status": "soon"},
@@ -37,7 +41,7 @@
   {"n": 8, "name": "Синтаксические нормы (согласование и управление)", "weight": 2, "status": "soon"},
   {"n": 9, "name": "Правописание корней", "weight": 1, "status": "ready", "skills": ["s9-prov", "s9-neprov", "s9-cher"], "topic": "t9"},
   {"n": 10, "name": "Правописание приставок", "weight": 1, "status": "ready", "skills": ["s10-zs", "s10-const", "s10-prepri", "s10-sign", "s10-yi"], "topic": "t10"},
-  {"n": 11, "name": "Правописание суффиксов (кроме -Н-/-НН-)", "weight": 1, "status": "soon"},
+  {"n": 11, "name": "Правописание суффиксов (кроме -Н-/-НН-)", "weight": 1, "status": "ready", "skills": ["s11-noun", "s11-adj", "s11-verb"], "topic": "t11"},
   {"n": 12, "name": "Личные окончания глаголов и суффиксы причастий", "weight": 1, "status": "soon"},
   {"n": 13, "name": "Правописание НЕ и НИ", "weight": 1, "status": "soon"},
   {"n": 14, "name": "Слитное, дефисное, раздельное написание", "weight": 1, "status": "soon"},
@@ -55,3 +59,5 @@
   {"n": 26, "name": "Средства связи предложений в тексте", "weight": 1, "status": "soon"}
  ]
 }
+
+

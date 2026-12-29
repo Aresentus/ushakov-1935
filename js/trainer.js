@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 siteHeader(); siteFooter();
 (async () => {
   const params = new URLSearchParams(location.search);
@@ -126,3 +126,4 @@ siteHeader(); siteFooter();
   if (!tasks.length) { $("#task-area").innerHTML = '<div class="note">Заданий пока нет.</div>'; return; }
   renderTask();
 })();
+
