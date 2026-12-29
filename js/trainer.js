@@ -12,7 +12,12 @@ siteHeader(); siteFooter();
   let tasks = await loadTasks(n);
   if (topic) tasks = tasks.filter(t => t.topic === topic);
   if (tier) tasks = tasks.filter(t => t.tier === tier);
-  tasks = shuffle(tasks).slice(0, 10);
+  // работа над ошибками: до половины сессии — задания, где последний ответ был неверным
+  const last = {};
+  state.history.forEach(x => { if (!(x.id in last)) last[x.id] = x.ok; }); // история идёт от новых к старым
+  const wrong = shuffle(tasks.filter(x => last[x.id] === false)).slice(0, 5);
+  const rest = shuffle(tasks.filter(x => !wrong.includes(x))).slice(0, 10 - wrong.length);
+  tasks = shuffle(wrong.concat(rest));
   const LIMIT = { time: 120, blitz: 30 }[mode] || 0;
   const startPred = Engine.predict(spec, state);
   let idx = 0, okCount = 0, timerId = null, left = 0, answered = false;
@@ -36,7 +41,7 @@ siteHeader(); siteFooter();
   function renderTask() {
     answered = false;
     const t = tasks[idx];
-    label.textContent = "№" + n + " · " + modeName + " · задание " + (idx + 1) + " из " + tasks.length;
+    label.textContent = "№" + n + " · " + modeName + " · задание " + (idx + 1) + " из " + tasks.length + (last[t.id] === false ? " · повтор ошибки" : "");
     const area = $("#task-area"); area.innerHTML = "";
     const box = el("div", "task");
     box.appendChild(el("p", "prompt", t.prompt));

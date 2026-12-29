@@ -228,6 +228,37 @@ def gen14():
             })
     return tasks
 
+def gen15():
+    rnd = random.Random(15)
+    data = load("nn.json")
+    pools = {"easy": [s for s in data if s["level"] == 1], "exam": data,
+             "hard": [s for s in data if s["level"] == 2] + [s for s in data if s["level"] == 1][::3]}
+    tasks, n, seen = [], 0, set()
+    for tier, pool in pools.items():
+        made = 0
+        while made < 20:
+            want = 2 if made % 4 else 1  # чаще спрашивают НН, как на экзамене
+            k = rnd.choice([2, 3, 3])
+            picks = rnd.sample([s for s in pool if s["n"] == want], k) + rnd.sample([s for s in pool if s["n"] != want], 5 - k)
+            key = (want, frozenset(s["text"] for s in picks))
+            if key in seen:
+                continue
+            seen.add(key)
+            rnd.shuffle(picks)
+            made += 1
+            n += 1
+            letters = "Н" * want
+            tasks.append({
+                "id": f"t15-{n:03d}", "number": 15, "topic": "t15", "tier": tier,
+                "skills": sorted({"s15-" + s["group"] for s in picks}),
+                "prompt": f"Укажите все цифры, под которыми пишется {letters}.",
+                "items": [{"text": re.sub(r"\[н+\]", "(..)", s["text"]), "correct": s["n"] == want} for s in picks],
+                "answer": "".join(str(i + 1) for i, s in enumerate(picks) if s["n"] == want),
+                "explanation": "".join(f"<br>{i + 1}) " + re.sub(r"\[(н+)\]", r"<b>\1</b>", s["text"]) + " — " + s["note"] for i, s in enumerate(picks)),
+                "source": {"label": "примеры сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+            })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -235,7 +266,7 @@ def main():
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
                      (12, lambda: gen_rows(12, "glagoly.json")),
-                     (13, gen13), (14, gen14)):
+                     (13, gen13), (14, gen14), (15, gen15)):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

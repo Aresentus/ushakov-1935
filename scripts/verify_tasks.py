@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Независимая проверка сгенерированных заданий: ответы пересчитываются
 из исходных словников, а не берутся из самих заданий."""
+import re
 import json
 from pathlib import Path
 
@@ -118,6 +119,18 @@ def check14():
     print(f"Задание 14: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check15():
+    data = {re.sub(r"\[н+\]", "(..)", s["text"]): s["n"] for s in load("data/source/nn.json")}
+    tasks = load("data/tasks/15.json")
+    errors = 0
+    for t in tasks:
+        want = 2 if t["prompt"].endswith("НН.") else 1
+        got = "".join(str(i + 1) for i, it in enumerate(t["items"]) if data[it["text"]] == want)
+        if got != t["answer"]:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], got, "!=", t["answer"]); errors += 1
+    print(f"Задание 15: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")
