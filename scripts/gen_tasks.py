@@ -407,6 +407,42 @@ def gen_text(num):
         tasks.append(t)
     return tasks
 
+def gen22():
+    rnd = random.Random(22)
+    data = load("sredstva.json")
+    letters = "АБВГД"
+    tasks = []
+    for i in range(1, 61):
+        used = rnd.sample(list(data), 5)
+        options = used + rnd.sample([d for d in data if d not in used], 4)
+        rnd.shuffle(options)
+        examples = [rnd.choice(data[d]) for d in used]
+        answer = "".join(str(options.index(d) + 1) for d in used)
+        tasks.append(gen_task(22, i, ["easy", "exam", "hard"][(i - 1) // 20], "s22-means",
+            "Установите соответствие между примерами и средствами выразительности. Запишите пять цифр в порядке букв.<br><br>"
+            + "<br>".join(letters[k] + ") " + e for k, e in enumerate(examples)),
+            options, answer, "".join(f"<br>{letters[k]} — {answer[k]}: {d}" for k, d in enumerate(used))))
+    return tasks
+
+def gen_text2(num):
+    """Задания 23–26 по тексту с пронумерованными предложениями."""
+    tasks = []
+    for i, x in enumerate(load("teksty2.json"), 1):
+        body = "<br><br>" + " ".join(f"({k}){s}" for k, s in enumerate(x["sentences"], 1))
+        tier = ["easy", "exam", "hard"][x["level"] - 1]
+        if num in (23, 24):
+            st = x[f"s{num}"]
+            ask = ("Какие из высказываний соответствуют содержанию текста? Укажите номера." if num == 23
+                   else "Какие из утверждений являются верными? Укажите номера.")
+            items = [s for s, _ in st]
+            answer = "".join(str(k) for k, (_, ok) in enumerate(st, 1) if ok)
+            expl = "<br>Верно: " + " ".join(s for s, ok in st if ok)
+        else:
+            ask, items, answer = x[f"q{num}"], [], x[f"a{num}"]
+            expl = "<br>Ответ: <b>" + answer + "</b>"
+        tasks.append(gen_task(num, i, tier, f"s{num}-text", ask + body, items, answer, expl))
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -420,7 +456,9 @@ def main():
                      (18, lambda: gen_marks(18, "vvodnye.json")),
                      (19, lambda: gen_marks(19, "spp.json")),
                      (20, lambda: gen_marks(20, "mnogochlen.json")),
-                     (21, gen21)):
+                     (21, gen21),
+                     (22, gen22), (23, lambda: gen_text2(23)), (24, lambda: gen_text2(24)),
+                     (25, lambda: gen_text2(25)), (26, lambda: gen_text2(26))):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")

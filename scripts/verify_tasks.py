@@ -206,6 +206,31 @@ def check123():
     print(f"Задания 1-3, ошибок: {errors}")
     return errors
 
+def check22_26():
+    errors = 0
+    means = load("data/source/sredstva.json")
+    for t in load("data/tasks/22.json"):
+        ex = [line[3:] for line in t["prompt"].split("<br><br>")[1].split("<br>")]
+        want = "".join(str(i + 1) for e in ex for i, it in enumerate(t["items"]) if e in means[it["text"]])
+        if want != t["answer"] or len(want) != 5:
+            print("ОШИБКА:", t["id"]); errors += 1
+    data = load("data/source/teksty2.json")
+    for num in (23, 24, 25, 26):
+        for t, x in zip(load(f"data/tasks/{num}.json"), data):
+            if num < 25:
+                want = "".join(str(k) for k, (_, ok) in enumerate(x[f"s{num}"], 1) if ok)
+            else:
+                want = x[f"a{num}"]
+            bad = want != t["answer"]
+            if num == 25:
+                bad = bad or want not in " ".join(x["sentences"])
+            if num == 26:
+                bad = bad or any(int(c) > len(x["sentences"]) for c in want)
+            if bad:
+                print("ОШИБКА:", t["id"]); errors += 1
+    print(f"Задания 22-26, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21() + check678() + check123()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21() + check678() + check123() + check22_26()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

@@ -21,9 +21,9 @@ function normAnswer(s) {
   return String(s).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 }
 // в 5–7 ответ словом, в 8 важен порядок цифр, в остальных порядок не важен
-function isTextTask(n) { return n === 1 || n === 5 || n === 6 || n === 7; }
+function isTextTask(n) { return n === 25 || n === 1 || n === 5 || n === 6 || n === 7; }
 function checkAnswer(task, raw) {
-  if (task.number === 8) return String(raw).replace(/\D/g, "") === task.answer;
+  if (task.number === 8 || task.number === 22) return String(raw).replace(/\D/g, "") === task.answer;
   if (!isTextTask(task.number)) {
     const digits = [...new Set(String(raw).replace(/\D/g, "").split(""))].sort().join("");
     return digits === task.answer;

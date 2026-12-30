@@ -11,6 +11,11 @@
   "s5-noun": "Паронимы: существительные",
   "s5-adj": "Паронимы: прилагательные",
   "s5-verb": "Паронимы: глаголы",
+  "s22-means": "Средства выразительности",
+  "s23-text": "Содержание текста",
+  "s24-text": "Типы речи и смысловые связи",
+  "s25-text": "Слово в тексте",
+  "s26-text": "Связь предложений",
   "s1-link": "Средства связи в тексте",
   "s2-meaning": "Значение слова в контексте",
   "s3-style": "Анализ текста",
@@ -74,7 +79,12 @@
   {"id": "t18", "number": 18, "title": "Вводные слова и обращения", "skills": ["s18-intro", "s18-address"]},
   {"id": "t19", "number": 19, "title": "Сложноподчинённое предложение", "skills": ["s19-which", "s19-other"]},
   {"id": "t20", "number": 20, "title": "Разные виды связи", "skills": ["s20-mix"]},
-  {"id": "t21", "number": 21, "title": "Пунктуационный анализ", "skills": ["s21-dash", "s21-colon", "s21-comma"]}
+  {"id": "t21", "number": 21, "title": "Пунктуационный анализ", "skills": ["s21-dash", "s21-colon", "s21-comma"]},
+  {"id": "t22", "number": 22, "title": "Средства выразительности", "skills": ["s22-means"]},
+  {"id": "t23", "number": 23, "title": "Содержание текста", "skills": ["s23-text"]},
+  {"id": "t24", "number": 24, "title": "Типы речи и смысловые связи", "skills": ["s24-text"]},
+  {"id": "t25", "number": 25, "title": "Слово в тексте", "skills": ["s25-text"]},
+  {"id": "t26", "number": 26, "title": "Связь предложений", "skills": ["s26-text"]}
  ],
  "numbers": [
   {"n": 1, "name": "Средства связи предложений в тексте", "weight": 1, "status": "ready", "skills": ["s1-link"], "topic": "t1"},
@@ -98,11 +108,11 @@
   {"n": 19, "name": "Сложноподчинённое предложение", "weight": 1, "status": "ready", "skills": ["s19-which", "s19-other"], "topic": "t19"},
   {"n": 20, "name": "Сложное предложение с разными видами связи", "weight": 1, "status": "ready", "skills": ["s20-mix"], "topic": "t20"},
   {"n": 21, "name": "Пунктуационный анализ", "weight": 1, "status": "ready", "skills": ["s21-dash", "s21-colon", "s21-comma"], "topic": "t21"},
-  {"n": 22, "name": "Языковые средства выразительности", "weight": 2, "status": "soon"},
-  {"n": 23, "name": "Смысловая и композиционная целостность текста", "weight": 1, "status": "soon"},
-  {"n": 24, "name": "Функционально-смысловые типы речи", "weight": 1, "status": "soon"},
-  {"n": 25, "name": "Лексическое значение слова в тексте", "weight": 1, "status": "soon"},
-  {"n": 26, "name": "Средства связи предложений в тексте", "weight": 1, "status": "soon"}
+  {"n": 22, "name": "Языковые средства выразительности", "weight": 2, "status": "ready", "skills": ["s22-means"], "topic": "t22"},
+  {"n": 23, "name": "Смысловая и композиционная целостность текста", "weight": 1, "status": "ready", "skills": ["s23-text"], "topic": "t23"},
+  {"n": 24, "name": "Функционально-смысловые типы речи", "weight": 1, "status": "ready", "skills": ["s24-text"], "topic": "t24"},
+  {"n": 25, "name": "Лексическое значение слова в тексте", "weight": 1, "status": "ready", "skills": ["s25-text"], "topic": "t25"},
+  {"n": 26, "name": "Средства связи предложений в тексте", "weight": 1, "status": "ready", "skills": ["s26-text"], "topic": "t26"}
  ]
 }
 
