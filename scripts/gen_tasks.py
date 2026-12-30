@@ -343,10 +343,53 @@ def gen21():
             })
     return tasks
 
+def gen_task(num, i, tier, skill, prompt, items, answer, explanation):
+    return {"id": f"t{num}-{i:03d}", "number": num, "topic": f"t{num}", "tier": tier, "skills": [skill],
+            "prompt": prompt, "items": [{"text": x} for x in items], "answer": answer, "explanation": explanation,
+            "source": {"label": "примеры сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"}}
+
+def gen6():
+    return [gen_task(6, i, ["easy", "exam", "hard"][i % 3], "s6-lex",
+                     "Отредактируйте предложение: исправьте лексическую ошибку, исключив лишнее слово. Выпишите это слово в той форме, в какой оно стоит.<br><br>" + s["text"],
+                     [], s["extra"], "<br>Лишнее слово: <b>" + s["extra"] + "</b>") for i, s in enumerate(load("pleonazm.json"), 1)]
+
+def gen7():
+    rnd = random.Random(7)
+    data = load("formy.json")
+    wrong = [s for s in data if s["fix"]]
+    right = [s for s in data if not s["fix"]]
+    tasks = []
+    for i in range(1, 61):
+        bad = wrong[(i - 1) % len(wrong)]
+        picks = rnd.sample(right, 4) + [bad]
+        rnd.shuffle(picks)
+        show = lambda s: s["text"].replace("{", "<b>").replace("}", "</b>")
+        tasks.append(gen_task(7, i, ["easy", "exam", "hard"][(i - 1) // 20], "s7-forms",
+            "В одном из выделенных слов (сочетаний) допущена ошибка в образовании формы. Исправьте ошибку и запишите правильный вариант.",
+            [show(s) for s in picks], bad["fix"], "<br>" + show(bad) + " → <b>" + bad["fix"] + "</b>"))
+    return tasks
+
+def gen8():
+    rnd = random.Random(8)
+    data = load("sintaksis.json")
+    letters = "АБВГД"
+    tasks = []
+    for i in range(1, 61):
+        types = rnd.sample(list(data["errors"]), 5)
+        bad = [rnd.choice(data["errors"][t]) for t in types]
+        items = bad + rnd.sample(data["correct"], 4)
+        rnd.shuffle(items)
+        answer = "".join(str(items.index(s) + 1) for s in bad)
+        tasks.append(gen_task(8, i, ["easy", "exam", "hard"][(i - 1) // 20], "s8-synt",
+            "Установите соответствие между ошибками и предложениями. Запишите пять цифр в порядке букв.<br><br>"
+            + "<br>".join(letters[k] + ") " + t for k, t in enumerate(types)),
+            items, answer, "".join(f"<br>{letters[k]} — {answer[k]}: {t}" for k, t in enumerate(types))))
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
-    for num, gen in ((4, gen4), (5, gen5), (9, lambda: gen_rows(9, "korni.json")),
+    for num, gen in ((4, gen4), (5, gen5), (6, gen6), (7, gen7), (8, gen8), (9, lambda: gen_rows(9, "korni.json")),
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
                      (12, lambda: gen_rows(12, "glagoly.json")),

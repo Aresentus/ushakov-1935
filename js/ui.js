@@ -20,8 +20,11 @@ function shuffle(a) {
 function normAnswer(s) {
   return String(s).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 }
+// в 5–7 ответ словом, в 8 важен порядок цифр, в остальных порядок не важен
+function isTextTask(n) { return n === 5 || n === 6 || n === 7; }
 function checkAnswer(task, raw) {
-  if (task.number !== 5) {
+  if (task.number === 8) return String(raw).replace(/\D/g, "") === task.answer;
+  if (!isTextTask(task.number)) {
     const digits = [...new Set(String(raw).replace(/\D/g, "").split(""))].sort().join("");
     return digits === task.answer;
   }

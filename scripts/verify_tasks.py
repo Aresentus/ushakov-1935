@@ -167,6 +167,30 @@ def check21():
     print(f"Задание 21: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check678():
+    errors = 0
+    six = {s["text"]: s["extra"] for s in load("data/source/pleonazm.json")}
+    for t in load("data/tasks/6.json"):
+        text = t["prompt"].split("<br><br>")[1]
+        if six[text] != t["answer"] or t["answer"] not in text:
+            print("ОШИБКА:", t["id"]); errors += 1
+    seven = load("data/source/formy.json")
+    for t in load("data/tasks/7.json"):
+        found = [s["fix"] for it in t["items"] for s in seven
+                 if s["fix"] and s["text"].replace("{", "<b>").replace("}", "</b>") == it["text"]]
+        if found != [t["answer"]]:
+            print("ОШИБКА:", t["id"], found); errors += 1
+    eight = load("data/source/sintaksis.json")
+    for t in load("data/tasks/8.json"):
+        types = [line[3:] for line in t["prompt"].split("<br><br>")[1].split("<br>")]
+        want = ""
+        for name in types:
+            want += "".join(str(i + 1) for i, it in enumerate(t["items"]) if it["text"] in eight["errors"][name])
+        if want != t["answer"] or len(want) != 5:
+            print("ОШИБКА:", t["id"], want); errors += 1
+    print(f"Задания 6-8, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21() + check678()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")
