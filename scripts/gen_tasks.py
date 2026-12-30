@@ -99,7 +99,7 @@ def gen5():
                 "prompt": "В одном из приведённых ниже предложений НЕВЕРНО употреблено выделенное слово. Исправьте лексическую ошибку, подобрав к выделенному слову пароним. Запишите подобранное слово.",
                 "items": items, "answer": t["correct"],
                 "explanation": t["note"] + " Верное слово: " + t["correct"] + ".",
-                "source": {"label": "Словарик паронимов ФИПИ", "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"},
+                "source": {"label": "паронимы из словарика ФИПИ, предложения сайта", "url": "https://fipi.ru/navigator-podgotovki/navigator-ege"},
             })
     return tasks
 

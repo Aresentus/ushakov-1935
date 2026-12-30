@@ -9,7 +9,8 @@ siteHeader(); siteFooter();
   const modeName = { train: "Тренировка", time: "На время", blitz: "Блиц" }[mode] || "Тренировка";
   const spec = await loadSpec();
   const state = Store.load();
-  let tasks = await loadTasks(n);
+  const num = spec.numbers.find(x => x.n === n);
+  let tasks = num && num.status === "ready" ? await loadTasks(n) : [];
   if (topic) tasks = tasks.filter(t => t.topic === topic);
   if (tier) tasks = tasks.filter(t => t.tier === tier);
   // работа над ошибками: до половины сессии — задания, где последний ответ был неверным
@@ -18,7 +19,8 @@ siteHeader(); siteFooter();
   const wrong = shuffle(tasks.filter(x => last[x.id] === false)).slice(0, 5);
   const rest = shuffle(tasks.filter(x => !wrong.includes(x))).slice(0, 10 - wrong.length);
   tasks = shuffle(wrong.concat(rest));
-  const LIMIT = { time: 120, blitz: 30 }[mode] || 0;
+  // на задания с текстом времени втрое больше
+  const LIMIT = ({ time: 120, blitz: 30 }[mode] || 0) * ([1, 2, 3, 8, 22, 23, 24, 25, 26].includes(n) ? 3 : 1);
   const startPred = Engine.predict(spec, state);
   let idx = 0, okCount = 0, timerId = null, left = 0, answered = false;
   const label = $("#session-label");
@@ -91,6 +93,8 @@ siteHeader(); siteFooter();
   }
   function submit(raw, timeout) {
     if (answered) return;
+    // пустой ввод не считаем ответом
+    if (!timeout && raw !== null && !String(raw).trim()) return;
     answered = true; stopTimer();
     const t = tasks[idx];
     const ok = raw !== null && checkAnswer(t, raw);

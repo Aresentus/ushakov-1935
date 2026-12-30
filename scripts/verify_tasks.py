@@ -172,7 +172,7 @@ def check678():
     six = {s["text"]: s["extra"] for s in load("data/source/pleonazm.json")}
     for t in load("data/tasks/6.json"):
         text = t["prompt"].split("<br><br>")[1]
-        if six[text] != t["answer"] or t["answer"] not in text:
+        if six[text] != t["answer"] or t["answer"].lower() not in text.lower():
             print("ОШИБКА:", t["id"]); errors += 1
     seven = load("data/source/formy.json")
     for t in load("data/tasks/7.json"):
