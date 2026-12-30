@@ -154,6 +154,19 @@ def check_marks(num, source):
     print(f"Задание {num}: {len(tasks)} заданий, ошибок: {errors}")
     return errors
 
+def check21():
+    data = {s["text"]: s["rule"] for s in load("data/source/analiz21.json")}
+    tasks = load("data/tasks/21.json")
+    errors = 0
+    for t in tasks:
+        rules = [data[it["text"]] for it in t["items"]]
+        groups = [r for r in set(rules) if rules.count(r) > 1]
+        got = "".join(str(i + 1) for i, r in enumerate(rules) if groups == [r])
+        if len(groups) != 1 or got != t["answer"]:
+            print("ОТВЕТ НЕ СОВПАЛ:", t["id"], got, "!=", t["answer"]); errors += 1
+    print(f"Задание 21: {len(tasks)} заданий, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json")
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

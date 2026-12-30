@@ -308,6 +308,41 @@ def gen_marks(num, source):
         })
     return tasks
 
+def gen21():
+    rnd = random.Random(21)
+    data = load("analiz21.json")
+    names = {"dash": "тире ставится", "colon": "двоеточие ставится", "comma": "запятые ставятся"}
+    tasks, n, seen = [], 0, set()
+    for tier in ("easy", "exam", "hard"):
+        made = 0
+        while made < 20:
+            mark = list(names)[made % 3]
+            pool = [s for s in data if s["mark"] == mark]
+            rules = sorted({s["rule"] for s in pool})
+            k = 2 if tier == "easy" else rnd.choice([2, 3, 3])
+            main_rule = rnd.choice(rules)
+            picks = rnd.sample([s for s in pool if s["rule"] == main_rule], k)
+            # остальные предложения: каждое на своё правило, чтобы ответ был один
+            for r in rnd.sample([r for r in rules if r != main_rule], 5 - k):
+                picks.append(rnd.choice([s for s in pool if s["rule"] == r]))
+            key = frozenset(s["text"] for s in picks)
+            if key in seen:
+                continue
+            seen.add(key)
+            rnd.shuffle(picks)
+            made += 1
+            n += 1
+            tasks.append({
+                "id": f"t21-{n:03d}", "number": 21, "topic": "t21", "tier": tier,
+                "skills": ["s21-" + mark],
+                "prompt": f"Найдите предложения, в которых {names[mark]} в соответствии с одним и тем же правилом пунктуации. Запишите номера этих предложений.",
+                "items": [{"text": s["text"], "correct": s["rule"] == main_rule} for s in picks],
+                "answer": "".join(str(i + 1) for i, s in enumerate(picks) if s["rule"] == main_rule),
+                "explanation": "".join(f"<br>{i + 1}) {s['rule']}" for i, s in enumerate(picks)),
+                "source": {"label": "предложения сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
+            })
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -319,7 +354,8 @@ def main():
                      (17, lambda: gen_marks(17, "obosoblenie.json")),
                      (18, lambda: gen_marks(18, "vvodnye.json")),
                      (19, lambda: gen_marks(19, "spp.json")),
-                     (20, lambda: gen_marks(20, "mnogochlen.json"))):
+                     (20, lambda: gen_marks(20, "mnogochlen.json")),
+                     (21, gen21)):
         tasks = gen()
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")
