@@ -41,6 +41,19 @@ const NAV = [
   ["trainers.html", "Тренажёры"],
   ["progress.html", "Прогресс"]
 ];
+function themeToggle() {
+  const root = document.documentElement;
+  const b = el("button", "theme-toggle");
+  b.type = "button";
+  const paint = () => { b.textContent = root.dataset.theme === "dark" ? "Светлая" : "Тёмная"; b.title = "Переключить тему"; };
+  b.onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("ushakov1935.theme", root.dataset.theme); } catch (e) {}
+    paint();
+  };
+  paint();
+  return b;
+}
 function siteHeader() {
   const h = el("header", "site");
   const w = el("div", "wrap");
@@ -50,7 +63,7 @@ function siteHeader() {
   NAV.forEach(([href, label]) => {
     const a = el("a", null, label); a.href = href; nav.appendChild(a);
   });
-  w.append(logo, nav); h.appendChild(w);
+  w.append(logo, nav, themeToggle()); h.appendChild(w);
   document.body.prepend(h);
   markNav();
 }

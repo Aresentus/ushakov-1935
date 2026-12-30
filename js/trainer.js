@@ -13,6 +13,14 @@ siteHeader(); siteFooter();
   let tasks = num && num.status === "ready" ? await loadTasks(n) : [];
   if (topic) tasks = tasks.filter(t => t.topic === topic);
   if (tier) tasks = tasks.filter(t => t.tier === tier);
+  // тренировка одного навыка: берём варианты, где он есть, и где меньше всего других
+  const focus = params.get("skill");
+  if (focus) {
+    tasks = tasks.filter(t => t.skills.includes(focus));
+    const min = Math.min(...tasks.map(t => t.skills.length));
+    const pure = tasks.filter(t => t.skills.length === min);
+    if (pure.length >= 10) tasks = pure;
+  }
   // работа над ошибками: до половины сессии — задания, где последний ответ был неверным
   const last = {};
   state.history.forEach(x => { if (!(x.id in last)) last[x.id] = x.ok; }); // история идёт от новых к старым
@@ -39,6 +47,23 @@ siteHeader(); siteFooter();
       left--; tick();
       if (left <= 0) { stopTimer(); if (!answered) submit(null, true); }
     }, 1000);
+  }
+  // панель справа: освоение номера и навыков; deltas — прирост после ответа
+  function renderSkills(ids, deltas) {
+    const panel = $("#skills-panel"), st = Store.load();
+    const item = (name, p, d, href) => {
+      const a = el(href ? "a" : "div", "skill-item");
+      if (href) a.href = href;
+      const change = d === undefined ? "" : '<span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "+" : "") + (d * 100).toFixed(1) + '%</span>';
+      a.innerHTML = '<span class="skill-name">' + name + '</span><div class="bar"><i style="width:' + (p * 100) + '%"></i></div>' +
+        '<div class="skill-nums"><span>' + (p * 100).toFixed(1) + '%</span>' + change + '</div>';
+      return a;
+    };
+    panel.innerHTML = "<h2>Навыки задания</h2>";
+    panel.appendChild(item("Освоение номера " + n, Engine.prob(spec, st, n)));
+    ids.forEach((id, i) => panel.appendChild(item(spec.skills[id], Engine.skillP(st, id), deltas && deltas[i],
+      "trainer.html?n=" + n + "&skill=" + id)));
+    panel.appendChild(el("p", "mono", "Нажмите на навык, чтобы тренировать его."));
   }
   function renderTask() {
     answered = false;
@@ -81,6 +106,7 @@ siteHeader(); siteFooter();
     box.appendChild(meta);
     area.appendChild(box);
     input.focus();
+    renderSkills(t.skills);
     btn.onclick = () => submit(input.value, false);
     skip.onclick = () => submit(null, false);
     input.addEventListener("keydown", e => { if (e.key === "Enter") submit(input.value, false); });
@@ -104,16 +130,13 @@ siteHeader(); siteFooter();
     Store.snapshot(spec, ok);
     const after = t.skills.map(id => Store.skill(id).p);
     const v = $("#verdict");
+    renderSkills(t.skills, after.map((a, i) => a - before[i]));
     const title = timeout ? "Время вышло" : ok ? "Верно" : "Неверно";
     const shown = raw === null ? "—" : (!isTextTask(n) ? String(raw).replace(/\D/g, "") : normAnswer(raw));
     v.className = "verdict " + (ok ? "ok" : "bad");
     let html = '<div class="v-title">' + title + (ok ? "" : " · верный ответ: " + t.answer) + '</div>' +
       '<div class="expl">Ваш ответ: ' + (shown || "—") + '</div>' +
-      '<div class="expl">' + t.explanation + '</div>' +
-      '<div class="skill-delta">' + t.skills.map((id, i) => {
-        const d = after[i] - before[i];
-        return spec.skills[id] + ': <span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "+" : "") + Math.round(d * 100) + '%</span>';
-      }).join(" · ") + '</div>';
+      '<div class="expl">' + t.explanation + '</div>';
     v.innerHTML = html;
     const row = el("div", "answer-row");
     const next = el("button", "btn acc", idx + 1 < tasks.length ? "Следующее задание" : "Итоги сессии");
@@ -123,17 +146,18 @@ siteHeader(); siteFooter();
   }
   function end() {
     stopTimer(); $("#timer").textContent = ""; $("#task-area").innerHTML = "";
+    $("#session-label").textContent = "";
     const endPred = Engine.predict(spec, Store.load());
     const d = endPred.expectedTest - startPred.expectedTest;
     $("#end-area").innerHTML = '<div class="task"><span class="mono">Сессия завершена</span>' +
       '<h2 class="sec" style="margin-top:6px">' + okCount + " из " + tasks.length + '</h2>' +
       '<p class="sub">Прогноз балла: ' + startPred.expectedTest + ' → ' + endPred.expectedTest + ' (' + (d >= 0 ? "+" : "") + d + ').</p>' +
       '<p style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
-      '<a class="btn acc" href="trainer.html?n=' + n + '&mode=' + mode + '">Ещё сессия</a>' +
+      '<a class="btn acc" href="trainer.html?n=' + n + '&mode=' + mode + (focus ? '&skill=' + focus : '') + '">Ещё сессия</a>' +
       '<a class="btn" href="progress.html">Прогресс и прогноз</a>' +
       '<a class="btn ghost" href="trainers.html">К тренажёрам</a></p></div>';
   }
-  if (!tasks.length) { $("#task-area").innerHTML = '<div class="note">Заданий пока нет.</div>'; return; }
+  if (!tasks.length) { $("#skills-panel").remove(); $("#task-area").innerHTML = '<div class="note">Заданий пока нет.</div>'; return; }
   renderTask();
 })();
 
