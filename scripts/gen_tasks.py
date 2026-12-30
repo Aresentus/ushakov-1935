@@ -386,10 +386,32 @@ def gen8():
             items, answer, "".join(f"<br>{letters[k]} — {answer[k]}: {t}" for k, t in enumerate(types))))
     return tasks
 
+def gen_text(num):
+    """Задания 1–3 по одному тексту."""
+    tasks = []
+    for i, x in enumerate(load("teksty.json"), 1):
+        body = "<br><br>" + x["text"]
+        t = {"id": f"t{num}-{i:03d}", "number": num, "topic": f"t{num}", "tier": ["easy", "exam", "hard"][x["level"] - 1],
+             "source": {"label": "текст сайта", "url": "https://gramota.ru"}}
+        if num == 1:
+            t.update(skills=["s1-link"], prompt=x["task1"] + body, items=[], answer=x["answers"][0], accept=x["answers"][1:],
+                     explanation="<br>Подходят: <b>" + ", ".join(x["answers"]) + "</b>")
+        else:
+            key = "words" if num == 2 else "styles"
+            ask = ("Укажите варианты ответов, в которых значение слова соответствует его значению в тексте. В скобках — номер предложения."
+                   if num == 2 else "Укажите варианты ответов, в которых даны верные характеристики текста.")
+            t.update(skills=["s2-meaning" if num == 2 else "s3-style"], prompt=ask + body,
+                     items=[{"text": s} for s, _ in x[key]],
+                     answer="".join(str(k) for k, (_, ok) in enumerate(x[key], 1) if ok),
+                     explanation="<br>Верно: " + " ".join(s for s, ok in x[key] if ok))
+        tasks.append(t)
+    return tasks
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
-    for num, gen in ((4, gen4), (5, gen5), (6, gen6), (7, gen7), (8, gen8), (9, lambda: gen_rows(9, "korni.json")),
+    for num, gen in ((1, lambda: gen_text(1)), (2, lambda: gen_text(2)), (3, lambda: gen_text(3)),
+                     (4, gen4), (5, gen5), (6, gen6), (7, gen7), (8, gen8), (9, lambda: gen_rows(9, "korni.json")),
                      (10, lambda: gen_rows(10, "pristavki.json")),
                      (11, lambda: gen_rows(11, "suffiksy.json")),
                      (12, lambda: gen_rows(12, "glagoly.json")),

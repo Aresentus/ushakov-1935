@@ -191,6 +191,21 @@ def check678():
     print(f"Задания 6-8, ошибок: {errors}")
     return errors
 
+def check123():
+    data = load("data/source/teksty.json")
+    errors = 0
+    for num, key in ((1, "answers"), (2, "words"), (3, "styles")):
+        tasks = load(f"data/tasks/{num}.json")
+        for t, x in zip(tasks, data):
+            if num == 1:
+                ok = [t["answer"]] + t["accept"] == x[key]
+            else:
+                ok = t["answer"] == "".join(str(k) for k, (_, c) in enumerate(x[key], 1) if c)
+            if not ok or x["text"] not in t["prompt"]:
+                print("ОШИБКА:", t["id"]); errors += 1
+    print(f"Задания 1-3, ошибок: {errors}")
+    return errors
+
 if __name__ == "__main__":
-    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21() + check678()
+    e = check4() + check5() + check_rows(9, "korni.json") + check_rows(10, "pristavki.json") + check_rows(11, "suffiksy.json") + check_rows(12, "glagoly.json") + check13() + check14() + check15() + check16() + check_marks(17, "obosoblenie.json") + check_marks(18, "vvodnye.json") + check_marks(19, "spp.json") + check_marks(20, "mnogochlen.json") + check21() + check678() + check123()
     print("ИТОГ:", "ОШИБКИ ЕСТЬ" if e else "ВСЕ ОТВЕТЫ ПОДТВЕРЖДЕНЫ")

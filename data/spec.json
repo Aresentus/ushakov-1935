@@ -11,6 +11,9 @@
   "s5-noun": "Паронимы: существительные",
   "s5-adj": "Паронимы: прилагательные",
   "s5-verb": "Паронимы: глаголы",
+  "s1-link": "Средства связи в тексте",
+  "s2-meaning": "Значение слова в контексте",
+  "s3-style": "Анализ текста",
   "s6-lex": "Лишнее слово",
   "s7-forms": "Формы слова",
   "s8-synt": "Синтаксические ошибки",
@@ -51,6 +54,9 @@
   "s21-comma": "Пунктуационный анализ: запятые"
  },
  "topics": [
+  {"id": "t1", "number": 1, "title": "Средства связи", "skills": ["s1-link"]},
+  {"id": "t2", "number": 2, "title": "Значение слова", "skills": ["s2-meaning"]},
+  {"id": "t3", "number": 3, "title": "Анализ текста", "skills": ["s3-style"]},
   {"id": "t4", "number": 4, "title": "Орфоэпический словник ФИПИ", "skills": ["s4-noun", "s4-verb", "s4-other"]},
   {"id": "t5", "number": 5, "title": "Словарик паронимов ФИПИ", "skills": ["s5-noun", "s5-adj", "s5-verb"]},
   {"id": "t6", "number": 6, "title": "Лексические нормы", "skills": ["s6-lex"]},
@@ -71,9 +77,9 @@
   {"id": "t21", "number": 21, "title": "Пунктуационный анализ", "skills": ["s21-dash", "s21-colon", "s21-comma"]}
  ],
  "numbers": [
-  {"n": 1, "name": "Средства связи предложений в тексте", "weight": 1, "status": "soon"},
-  {"n": 2, "name": "Лексическое значение слова", "weight": 1, "status": "soon"},
-  {"n": 3, "name": "Стилистический анализ текста", "weight": 1, "status": "soon"},
+  {"n": 1, "name": "Средства связи предложений в тексте", "weight": 1, "status": "ready", "skills": ["s1-link"], "topic": "t1"},
+  {"n": 2, "name": "Лексическое значение слова", "weight": 1, "status": "ready", "skills": ["s2-meaning"], "topic": "t2"},
+  {"n": 3, "name": "Стилистический анализ текста", "weight": 1, "status": "ready", "skills": ["s3-style"], "topic": "t3"},
   {"n": 4, "name": "Орфоэпические нормы (ударения)", "weight": 1, "status": "ready", "skills": ["s4-noun", "s4-verb", "s4-other"], "topic": "t4"},
   {"n": 5, "name": "Лексические нормы (паронимы)", "weight": 1, "status": "ready", "skills": ["s5-noun", "s5-adj", "s5-verb"], "topic": "t5"},
   {"n": 6, "name": "Лексические нормы", "weight": 1, "status": "ready", "skills": ["s6-lex"], "topic": "t6"},
