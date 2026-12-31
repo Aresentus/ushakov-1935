@@ -280,3 +280,15 @@ nav.main a.active, .chip.on, .range-control button.on { background: var(--accent
 
 .stat-strip { margin-bottom: 18px; }
 @media (min-width: 700px) { .stat-strip { grid-template-columns: repeat(3, 1fr); } }
+
+/* уроки */
+.lesson { background: var(--panel); border: 1px solid var(--line); margin: 10px 0; }
+.lesson summary { padding: 12px 16px; cursor: pointer; font: 700 1.05rem var(--serif); }
+.lesson-body { padding: 0 16px 16px; overflow-x: auto; }
+.lesson table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: .92rem; }
+.lesson th, .lesson td { border: 1px solid var(--hair); padding: 8px 10px; text-align: left; vertical-align: top; }
+.lesson th { background: var(--panel2); }
+.lesson .tip { border-left: 3px solid var(--ribbon); padding-left: 10px; margin-bottom: 12px; font-size: .92rem; }
+@media (max-width: 480px) { header.site .wrap { flex-wrap: wrap; } .lesson th, .lesson td { padding: 6px; font-size: .82rem; } }
+@media (max-width: 480px) { header.site .wrap { height: auto; min-height: 0; padding-top: 8px; padding-bottom: 8px; row-gap: 6px; } header.site { height: auto; } }
+.lesson { scroll-margin-top: 110px; }

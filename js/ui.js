@@ -60,7 +60,7 @@ function siteHeader() {
   const logo = el("a", "logo", "УШАКОВ&nbsp;1935");
   logo.href = "index.html";
   const nav = el("nav", "main");
-  NAV.forEach(([href, label]) => {
+  [["lessons.html", "Уроки"]].concat(NAV).forEach(([href, label]) => {
     const a = el("a", null, label); a.href = href; nav.appendChild(a);
   });
   w.append(logo, nav, themeToggle()); h.appendChild(w);
