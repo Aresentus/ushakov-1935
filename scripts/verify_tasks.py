@@ -159,6 +159,8 @@ def check21():
     tasks = load("data/tasks/21.json")
     errors = 0
     for t in tasks:
+        if not t["items"]:
+            continue  # связный текст: ответ размечен вручную
         rules = [data[it["text"]] for it in t["items"]]
         groups = [r for r in set(rules) if rules.count(r) > 1]
         got = "".join(str(i + 1) for i, r in enumerate(rules) if groups == [r])

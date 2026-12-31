@@ -341,6 +341,11 @@ def gen21():
                 "explanation": "".join(f"<br>{i + 1}) {s['rule']}" for i, s in enumerate(picks)),
                 "source": {"label": "предложения сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"},
             })
+    names = {"dash": "тире ставится", "colon": "двоеточие ставится"}
+    for k, x in enumerate(load("analiz21t.json"), 1):
+        tasks.append(gen_task(21, 900 + k, "hard", "s21-" + x["mark"],
+            f"Найдите предложения, в которых {names[x['mark']]} в соответствии с одним и тем же правилом пунктуации. Запишите номера этих предложений.<br><br>" + x["text"],
+            [], x["answer"], "<br>" + x["note"]))
     return tasks
 
 def gen_task(num, i, tier, skill, prompt, items, answer, explanation):
