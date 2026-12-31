@@ -277,3 +277,6 @@ nav.main a.active, .chip.on, .range-control button.on { background: var(--accent
 .skill-item .up { color: var(--ok); } .skill-item .down { color: var(--bad); }
 @media (max-width: 860px) { .session-layout { grid-template-columns: 1fr; gap: 0; } }
 @media (max-width: 480px) { nav.main a { font-size: .8rem; } .theme-toggle { padding: 5px 6px; font-size: .75rem; } .logo { font-size: .9rem; } }
+
+.stat-strip { margin-bottom: 18px; }
+@media (min-width: 700px) { .stat-strip { grid-template-columns: repeat(3, 1fr); } }

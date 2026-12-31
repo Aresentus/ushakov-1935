@@ -36,16 +36,9 @@ function descFor(n) {
     '<div class="forecast-number"><strong>' + pred.expectedTest + '</strong><span>из 100<br>сейчас</span></div>' +
     '<div class="meta">диапазон <b>' + pred.lo + '–' + pred.hi + '</b> · ' + pred.expected.toFixed(1) + ' первичных</div>' +
     '<div class="forecast-scale"><b style="left:' + pred.lo + '%;width:' + Math.max(2, pred.hi - pred.lo) + '%"></b><i style="left:' + pred.expectedTest + '%"></i></div>';
-  $("#trainer-stats").innerHTML = '<div class="stat-cell"><span class="label">Номера готовы</span><strong>' + tracked.length + '</strong><small>из ' + spec.numbers.length + '</small></div>' +
-    '<div class="stat-cell"><span class="label">Решено</span><strong>' + solved + '</strong><small>ответов в тренажёрах</small></div>' +
+  $("#trainer-stats").innerHTML = '<div class="stat-cell"><span class="label">Решено</span><strong>' + solved + '</strong><small>ответов в тренажёрах</small></div>' +
     '<div class="stat-cell"><span class="label">Точность</span><strong>' + (solved ? pct(right / solved) : '—') + '</strong><small>' + right + ' верных ответов</small></div>' +
     '<div class="stat-cell"><span class="label">Ступени темы</span><strong>3</strong><small>подготовка · ЕГЭ · сложнее</small></div>';
-  const route = $("#trainer-route");
-  tracked.forEach(num => {
-    const a = el("a", "route-node ready"); a.href = "#n" + num.n;
-    a.innerHTML = '<span class="dot">' + num.n + '</span><span class="route-title">' + ({ 1: "связь", 2: "значение", 3: "анализ текста", 4: "ударения", 5: "паронимы", 6: "лексика", 7: "формы", 8: "синтаксис", 9: "корни", 10: "приставки", 11: "суффиксы", 12: "глаголы", 13: "НЕ", 14: "дефис", 15: "Н и НН", 16: "запятые", 17: "обороты", 18: "вводные", 19: "СПП", 20: "виды связи", 21: "анализ", 22: "средства", 23: "содержание", 24: "типы речи", 25: "слово", 26: "связь" }[num.n] || num.name) + '</span>';
-    route.appendChild(a);
-  });
   const modesBox = $("#modes");
   MODES.forEach(([id, label], i) => {
     const b = el("button", "chip" + (i === 0 ? " on" : ""), label);
