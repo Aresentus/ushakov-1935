@@ -1,6 +1,6 @@
 "use strict";
 const Engine = {
-  clamp(p) { return Math.min(0.97, Math.max(0.03, p)); },
+  clamp(p) { return Math.min(0.97, Math.max(0, p)); },
   update(state, task, ok) {
     const ids = task.skills;
     let weakest = ids[0];
@@ -12,19 +12,19 @@ const Engine = {
       else s.p = this.clamp(s.p * (id === weakest ? 0.6 : 0.85));
     });
   },
-  skillP(state, id) { return (state.skills[id] || { p: 0.25 }).p; },
+  skillP(state, id) { return (state.skills[id] || { p: 0 }).p; },
   prob(spec, state, n) {
     const num = spec.numbers.find(x => x.n === n);
-    if (!num || !num.skills) return 0.05;
+    if (!num || !num.skills) return 0;
     const ps = num.skills.map(id => this.skillP(state, id));
-    return Math.pow(ps.reduce((a, b) => a * b, 1), 1 / ps.length);
+    return (ps.reduce((a, b) => a + b, 0) / ps.length);
   },
   expectedWith(spec, skills) {
     let e = 0;
     for (const num of spec.numbers) {
-      if (!num.skills) { e += num.weight * 0.05; continue; }
-      const ps = num.skills.map(id => (skills[id] || { p: 0.25 }).p);
-      e += num.weight * Math.pow(ps.reduce((a, b) => a * b, 1), 1 / ps.length);
+      if (!num.skills) { e += 0; continue; }
+      const ps = num.skills.map(id => (skills[id] || { p: 0 }).p);
+      e += num.weight * (ps.reduce((a, b) => a + b, 0) / ps.length);
     }
     return e;
   },

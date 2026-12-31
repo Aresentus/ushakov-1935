@@ -14,7 +14,7 @@ const Store = {
   save() { localStorage.setItem(this.KEY, JSON.stringify(this.data)); },
   skill(id) {
     const d = this.load();
-    if (!d.skills[id]) d.skills[id] = { p: 0.25, attempts: 0, correct: 0 };
+    if (!d.skills[id]) d.skills[id] = { p: 0, attempts: 0, correct: 0 };
     return d.skills[id];
   },
   num(n) {
