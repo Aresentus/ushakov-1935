@@ -19,6 +19,20 @@
     <div class="note">Прогноз — не процент решённых задач, а сумма шансов решить каждый номер. Диапазон показывает честный разброс: столько баллов вы наберёте сегодня с вероятностью 80%. Сочинение (задание 27) в прогноз не входит.</div>
   </section>
   <section>
+    <h2 class="sec">Динамика подготовки</h2>
+    <p class="sub">Ответы и прогноз по дням. Прогноз сохраняется после решения задания.</p>
+    <p style="margin:12px 0"><label for="period">Период </label>
+      <select id="period">
+        <option value="7">7 дней</option>
+        <option value="30" selected>30 дней</option>
+        <option value="90">90 дней</option>
+        <option value="all">Всё время</option>
+      </select>
+    </p>
+    <div class="note" id="period-summary" aria-live="polite"></div>
+    <table class="stats" id="daily-stats"></table>
+  </section>
+  <section>
     <h2 class="sec">Где теряются баллы</h2>
     <p class="sub">Номера, которые дадут больше всего баллов, если довести их навыки до уверенного уровня.</p>
     <table class="stats" id="gains"></table>

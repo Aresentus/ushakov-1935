@@ -4,10 +4,54 @@ siteHeader(); siteFooter();
   const spec = await loadSpec();
   const state = Store.load();
   const pr = Engine.predict(spec, state);
+  const hasAttempts = Object.values(state.numbers).some(n => n.solved > 0);
   $("#scorebox").innerHTML = '<div class="big-n">' + pr.expectedTest + '</div>' +
     '<div class="meta">диапазон <b>' + pr.lo + '–' + pr.hi + '</b><br>' +
     'первичных <b>' + pr.expected.toFixed(1) + '</b> из ' + spec.testMax + '<br>' +
     'самый вероятный: <b>' + pr.mode + '</b></div>';
+  if (!hasAttempts) $("#scorebox").innerHTML = '<div class="note">Прогноз появится после первых ответов. Начните с <a href="trainers.html">тренажёра</a>.</div>';
+
+  // Older saves may contain answers but no daily snapshots.
+  const days = Object.assign({}, state.days || {});
+  const legacy = {};
+  state.history.forEach(x => {
+    if (!Number.isFinite(x.ts)) return;
+    const key = Store.dayKey(x.ts);
+    if (days[key]) return;
+    const day = legacy[key] || (legacy[key] = { solved: 0, correct: 0 });
+    day.solved++; if (x.ok) day.correct++;
+  });
+  Object.assign(days, legacy);
+  function renderPeriod() {
+    const period = $("#period").value;
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    if (period !== "all") start.setDate(start.getDate() - Number(period) + 1);
+    const first = Store.dayKey(start.getTime());
+    const entries = Object.entries(days).filter(([key]) => period === "all" || key >= first)
+      .sort(([a], [b]) => b.localeCompare(a));
+    const solved = entries.reduce((sum, [, d]) => sum + (d.solved || 0), 0);
+    const correct = entries.reduce((sum, [, d]) => sum + (d.correct || 0), 0);
+    const forecasts = entries.filter(([, d]) => Number.isFinite(d.forecast));
+    let change = "";
+    if (forecasts.length > 1) {
+      const delta = forecasts[0][1].forecast - forecasts[forecasts.length - 1][1].forecast;
+      change = " · Изменение прогноза " + (delta >= 0 ? "+" : "") + delta;
+    }
+    $("#period-summary").textContent = entries.length
+      ? "Активных дней: " + entries.length + " · Ответов: " + solved + " · Точность: " + (solved ? pct(correct / solved) : "—") + change
+      : "За этот период ответов пока нет.";
+    const table = $("#daily-stats");
+    table.innerHTML = "<tr><th>Дата</th><th>Ответы</th><th>Точность</th><th>Прогноз</th></tr>";
+    entries.forEach(([key, day]) => {
+      const date = key.split("-").reverse().join(".");
+      const row = table.insertRow();
+      [date, day.solved || 0, day.solved ? pct(day.correct / day.solved) : "—",
+        Number.isFinite(day.forecast) ? day.forecast + " (" + day.lo + "–" + day.hi + ")" : "—"]
+        .forEach(value => { row.insertCell().textContent = value; });
+    });
+  }
+  $("#period").onchange = renderPeriod;
+  renderPeriod();
 
   const gains = spec.numbers.filter(n => n.skills)
     .map(num => ({ num, g: Engine.gain(spec, state, num.skills) }))
@@ -15,13 +59,15 @@ siteHeader(); siteFooter();
   const g = $("#gains");
   g.innerHTML = "<tr><th>№</th><th>Номер</th><th>+ первичных</th></tr>";
   gains.slice(0, 5).forEach(x => {
-    g.innerHTML += "<tr><td class='n'>" + x.num.n + "</td><td>" + x.num.name + "</td><td>+" + x.g.toFixed(1) + "</td></tr>";
+    g.innerHTML += "<tr><td class='n'>" + x.num.n + "</td><td><a href='trainer.html?n=" + x.num.n + "'>" + x.num.name + "</a></td><td>+" + x.g.toFixed(1) + "</td></tr>";
   });
 
   const p = $("#probs");
   p.innerHTML = "<tr><th>№</th><th>Шанс</th><th></th></tr>";
   pr.probs.forEach(x => {
-    p.innerHTML += "<tr><td class='n'>" + x.n + "</td><td>" + pct(x.p) + "</td><td style='width:50%'><div class='bar'><i style='width:" + pct(x.p) + "'></i></div></td></tr>";
+    const num = spec.numbers.find(n => n.n === x.n);
+    const measured = num && num.skills && num.skills.some(id => state.skills[id] && state.skills[id].attempts > 0);
+    p.innerHTML += "<tr><td class='n'><a href='trainer.html?n=" + x.n + "'>" + x.n + "</a></td><td>" + (measured ? pct(x.p) : "Нет данных") + "</td><td style='width:50%'><div class='bar'><i style='width:" + pct(x.p) + "'></i></div></td></tr>";
   });
 
   const s = $("#skills");
