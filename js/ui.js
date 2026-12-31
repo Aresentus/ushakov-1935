@@ -37,7 +37,7 @@ function markNav() {
   });
 }
 const NAV = [
-  ["topics.html", "Темы"],
+  ["topics.html", "Темы и теория"],
   ["trainers.html", "Тренажёры"],
   ["progress.html", "Прогресс"]
 ];
@@ -60,7 +60,7 @@ function siteHeader() {
   const logo = el("a", "logo", "УШАКОВ&nbsp;1935");
   logo.href = "index.html";
   const nav = el("nav", "main");
-  [["lessons.html", "Уроки"]].concat(NAV).forEach(([href, label]) => {
+  NAV.forEach(([href, label]) => {
     const a = el("a", null, label); a.href = href; nav.appendChild(a);
   });
   w.append(logo, nav, themeToggle()); h.appendChild(w);

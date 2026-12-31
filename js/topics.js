@@ -1,7 +1,7 @@
 "use strict";
 siteHeader(); siteFooter();
 (async () => {
-  const spec = await loadSpec();
+  const [spec, lessons] = await Promise.all([loadSpec(), fetch("data/lessons.json").then(r => r.json())]);
   const state = Store.load();
   const ready = spec.numbers.filter(n => n.status === "ready").length;
   $("#topics-count").textContent = "Готово " + ready + " из " + spec.numbers.length + " номеров";
@@ -29,6 +29,12 @@ siteHeader(); siteFooter();
         row.appendChild(a);
       });
       card.appendChild(row);
+      if (lessons["n" + num.n]) {
+        const theory = el("div");
+        theory.innerHTML = lessons["n" + num.n];
+        theory.firstElementChild.removeAttribute("id");
+        card.appendChild(theory.firstElementChild);
+      }
       grid.appendChild(card);
     } else {
       const card = el("div", "card soon");
@@ -40,4 +46,8 @@ siteHeader(); siteFooter();
     sec.appendChild(grid);
     route.appendChild(sec);
   });
+  if (/^#n\d+$/.test(location.hash)) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
 })();

@@ -102,7 +102,7 @@ siteHeader(); siteFooter();
     box.appendChild(row);
     const v = el("div"); v.id = "verdict"; box.appendChild(v);
     const meta = el("div", "skill-delta");
-    meta.innerHTML = '<a href="' + t.source.url + '" target="_blank" rel="noopener">Источник: ' + t.source.label + '</a> · <a href="https://ege.fipi.ru/bank/" target="_blank" rel="noopener">Открытый банк ФИПИ</a> · <a href="lessons.html#n' + n + '" target="_blank">Теория</a> · <a href="#" id="flag">⚑ ответ кажется неверным</a>';
+    meta.innerHTML = '<a href="' + t.source.url + '" target="_blank" rel="noopener">Источник: ' + t.source.label + '</a> · <a href="https://ege.fipi.ru/bank/" target="_blank" rel="noopener">Открытый банк ФИПИ</a> · <a href="topics.html#n' + n + '" target="_blank">Теория</a> · <a href="#" id="flag">⚑ ответ кажется неверным</a>';
     box.appendChild(meta);
     area.appendChild(box);
     input.focus();
