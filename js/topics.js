@@ -23,7 +23,7 @@ siteHeader(); siteFooter();
       bar.appendChild(fill); card.appendChild(bar);
       card.appendChild(el("div", "stat", "Освоено " + pct(mastery) + " · +" + gain.toFixed(1) + " первичного к прогнозу"));
       const row = el("div", "row");
-      [["easy", "Подготовка"], ["exam", "Как на ЕГЭ"], ["hard", "Сложнее"]].forEach(([tier, label]) => {
+      [["exam", "Как на ЕГЭ"], ["hard", "Сложнее"]].forEach(([tier, label]) => {
         const a = el("a", "btn sm" + (tier === "exam" ? " acc" : ""), label);
         a.href = "trainer.html?n=" + num.n + "&topic=" + topic.id + "&tier=" + tier + "&mode=train";
         row.appendChild(a);

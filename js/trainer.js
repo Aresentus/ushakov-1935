@@ -87,7 +87,7 @@ siteHeader(); siteFooter();
     input.autocomplete = "off";
     if (!isTextTask(n)) {
       input.inputMode = "numeric";
-      input.maxLength = 5;
+      input.maxLength = 9;
       input.addEventListener("input", () => {
         input.value = input.value.replace(/\D/g, "").slice(0, 5);
       });

@@ -146,10 +146,10 @@ def check_marks(num, source):
     data = [s["text"] for s in load("data/source/" + source)]
     tasks = load(f"data/tasks/{num}.json")
     errors = 0
-    for t, text in zip(tasks, data):
+    for t, text in ((t, data[int(t["id"].split("-")[1]) - 1]) for t in tasks):
         marks = re.findall("[,^]", text)
         want = "".join(str(i) for i, m in enumerate(marks, 1) if m == ",")
-        if want != t["answer"] or len(marks) > 5:
+        if want != t["answer"] or len(marks) > 9:
             print("ОТВЕТ НЕ СОВПАЛ:", t["id"], want, "!=", t["answer"]); errors += 1
     print(f"Задание {num}: {len(tasks)} заданий, ошибок: {errors}")
     return errors
@@ -196,7 +196,7 @@ def check123():
     errors = 0
     for num, key in ((1, "answers"), (2, "words"), (3, "styles")):
         tasks = load(f"data/tasks/{num}.json")
-        for t, x in zip(tasks, data):
+        for t, x in ((t, data[int(t["id"].split("-")[1]) - 1]) for t in tasks):
             if num == 1:
                 ok = [t["answer"]] + t["accept"] == x[key]
             else:
@@ -216,7 +216,7 @@ def check22_26():
             print("ОШИБКА:", t["id"]); errors += 1
     data = load("data/source/teksty2.json")
     for num in (23, 24, 25, 26):
-        for t, x in zip(load(f"data/tasks/{num}.json"), data):
+        for t, x in ((t, data[int(t["id"].split("-")[1]) - 1]) for t in load(f"data/tasks/{num}.json")):
             if num < 25:
                 want = "".join(str(k) for k, (_, ok) in enumerate(x[f"s{num}"], 1) if ok)
             else:

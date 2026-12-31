@@ -3,7 +3,7 @@
   "id": "t1-001",
   "number": 1,
   "topic": "t1",
-  "tier": "easy",
+  "tier": "exam",
   "source": {
    "label": "текст сайта",
    "url": "https://gramota.ru"
@@ -23,7 +23,7 @@
   "id": "t1-002",
   "number": 1,
   "topic": "t1",
-  "tier": "easy",
+  "tier": "exam",
   "source": {
    "label": "текст сайта",
    "url": "https://gramota.ru"

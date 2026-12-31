@@ -38,7 +38,7 @@ function descFor(n) {
     '<div class="forecast-scale"><b style="left:' + pred.lo + '%;width:' + Math.max(2, pred.hi - pred.lo) + '%"></b><i style="left:' + pred.expectedTest + '%"></i></div>';
   $("#trainer-stats").innerHTML = '<div class="stat-cell"><span class="label">Решено</span><strong>' + solved + '</strong><small>ответов в тренажёрах</small></div>' +
     '<div class="stat-cell"><span class="label">Точность</span><strong>' + (solved ? pct(right / solved) : '—') + '</strong><small>' + right + ' верных ответов</small></div>' +
-    '<div class="stat-cell"><span class="label">Ступени темы</span><strong>3</strong><small>подготовка · ЕГЭ · сложнее</small></div>';
+    '<div class="stat-cell"><span class="label">Ступени темы</span><strong>2</strong><small>ЕГЭ · сложнее</small></div>';
   const modesBox = $("#modes");
   MODES.forEach(([id, label], i) => {
     const b = el("button", "chip" + (i === 0 ? " on" : ""), label);

@@ -120,19 +120,19 @@ def gen_rows(num, source):
         while made < 20:
             k = rnd.choice([2, 3, 3, 4])
             good = set(rnd.sample(range(5), k))
-            used, rows = set(), []
+            used, rows, size = set(), [], 2 if num in (11, 12) else 3
             for i in range(5):
                 c = rnd.choice(big)
                 free = [w for w in by[c] if w["word"] not in used]
                 if i in good:
-                    if len(free) < 3:
+                    if len(free) < size:
                         break
-                    row = rnd.sample(free, 3)
+                    row = rnd.sample(free, size)
                 else:
                     # ловушка: две буквы совпадают, третья другая
                     other = [w for w in pool if letter(w) != c and w["word"] not in used]
-                    row = rnd.sample(free, min(2, len(free))) + [rnd.choice(other)]
-                    if len(row) < 3:
+                    row = rnd.sample(free, min(size - 1, len(free))) + [rnd.choice(other)]
+                    if len(row) < size:
                         break
                     rnd.shuffle(row)
                 used.update(w["word"] for w in row)
@@ -148,7 +148,7 @@ def gen_rows(num, source):
             tasks.append({
                 "id": f"t{num}-{n:03d}", "number": num, "topic": f"t{num}", "tier": tier,
                 "skills": sorted({f"s{num}-" + w["group"] for r in rows for w in r}),
-                "prompt": "Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Запишите номера ответов.",
+                "prompt": "Укажите варианты ответов, в которых " + ("в обоих словах" if size == 2 else "во всех словах") + " одного ряда пропущена одна и та же буква. Запишите номера ответов.",
                 "items": [{"text": ", ".join(gap(w) for w in r), "correct": i in good} for i, r in enumerate(rows)],
                 "answer": "".join(str(i + 1) for i in sorted(good)),
                 "explanation": "".join("<br>" + str(i + 1) + ") " + "; ".join(full(w) + " (" + w["note"] + ")" for w in r) for i, r in enumerate(rows)),
@@ -443,6 +443,15 @@ def gen_text2(num):
         tasks.append(gen_task(num, i, tier, f"s{num}-text", ask + body, items, answer, expl))
     return tasks
 
+def hard_only(num, tasks):
+    """Уровень не ниже экзаменационного: задания из лёгкого набора убираем."""
+    if num in (1, 2, 3, 23, 24, 25, 26):  # текстов мало, их уровень единый
+        for t in tasks:
+            if t["tier"] == "easy":
+                t["tier"] = "exam"
+        return tasks
+    return [t for t in tasks if t["tier"] != "easy"]
+
 def main():
     out = ROOT / "data" / "tasks"
     out.mkdir(parents=True, exist_ok=True)
@@ -460,6 +469,7 @@ def main():
                      (22, gen22), (23, lambda: gen_text2(23)), (24, lambda: gen_text2(24)),
                      (25, lambda: gen_text2(25)), (26, lambda: gen_text2(26))):
         tasks = gen()
+        tasks = hard_only(num, tasks)
         (out / f"{num}.json").write_text(
             json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"task {num}: {len(tasks)}")
