@@ -292,3 +292,12 @@ nav.main a.active, .chip.on, .range-control button.on { background: var(--accent
 @media (max-width: 480px) { header.site .wrap { flex-wrap: wrap; } .lesson th, .lesson td { padding: 6px; font-size: .82rem; } }
 @media (max-width: 480px) { header.site .wrap { height: auto; min-height: 0; padding-top: 8px; padding-bottom: 8px; row-gap: 6px; } header.site { height: auto; } }
 .lesson { scroll-margin-top: 110px; }
+
+/* график ошибок */
+.err-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; background: var(--panel); border: 1px solid var(--hair); padding: 12px 14px; margin-bottom: 8px; }
+.err-name { font-weight: 700; }
+.err-num { font-size: .85rem; color: var(--dim); text-align: right; }
+.err-bar { grid-column: 1 / -1; height: 12px; background: var(--panel2); }
+.err-bar i { display: block; height: 100%; background: var(--bad); }
+.err-links { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 480px) { .err-row { grid-template-columns: 1fr; } .err-num { text-align: left; } }

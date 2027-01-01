@@ -11,6 +11,26 @@ siteHeader(); siteFooter();
     'самый вероятный: <b>' + pr.mode + '</b></div>';
   if (!hasAttempts) $("#scorebox").innerHTML = '<div class="note">Прогноз появится после первых ответов. Начните с <a href="trainers.html">тренажёра</a>.</div>';
 
+  // график ошибок по номерам
+  const stat = {};
+  state.history.forEach(x => {
+    const s = stat[x.n] || (stat[x.n] = { n: x.n, total: 0, wrong: 0 });
+    s.total++; if (!x.ok) s.wrong++;
+  });
+  const bad = Object.values(stat).filter(s => s.wrong)
+    .sort((a, b) => b.wrong - a.wrong || b.wrong / b.total - a.wrong / a.total);
+  const chart = $("#error-chart");
+  if (!bad.length) chart.appendChild(el("div", "note", state.history.length ? "Ошибок пока нет." : "График появится после первых ответов."));
+  bad.forEach(s => {
+    const num = spec.numbers.find(x => x.n === s.n);
+    const row = el("div", "err-row");
+    row.innerHTML = '<div class="err-name">№ ' + s.n + ' · ' + num.name + '</div>' +
+      '<div class="err-bar"><i style="width:' + (s.wrong / bad[0].wrong * 100) + '%"></i></div>' +
+      '<div class="err-num">ошибок: <b>' + s.wrong + '</b> из ' + s.total + ' (' + pct(s.wrong / s.total) + ')</div>' +
+      '<div class="err-links"><a class="btn acc sm" href="topics.html#n' + s.n + '">Теория</a> <a class="btn sm" href="trainer.html?n=' + s.n + '">Тренировать</a></div>';
+    chart.appendChild(row);
+  });
+
   // Older saves may contain answers but no daily snapshots.
   const days = Object.assign({}, state.days || {});
   const legacy = {};

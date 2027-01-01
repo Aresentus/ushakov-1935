@@ -48,6 +48,10 @@ siteHeader(); siteFooter();
   });
   if (/^#n\d+$/.test(location.hash)) {
     const target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
+    if (target) {
+      const lesson = target.querySelector("details.lesson");
+      if (lesson) lesson.open = true;
+      target.scrollIntoView();
+    }
   }
 })();
