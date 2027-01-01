@@ -39,6 +39,7 @@ function markNav() {
 const NAV = [
   ["topics.html", "Темы и теория"],
   ["trainers.html", "Тренажёры"],
+  ["mock.html", "Пробник"],
   ["progress.html", "Прогресс"],
   ["mistakes.html", "Мои ошибки"]
 ];
