@@ -53,7 +53,7 @@ siteHeader(); siteFooter();
     if (past.length) {
       box.appendChild(el("h2", "sec", "Прошлые пробники"));
       past.forEach(m => box.appendChild(el("p", null, new Date(m.ts).toLocaleDateString("ru-RU") +
-        " · " + m.primary + " из 28 первичных · тестовый " + m.test + " · " + m.minutes + " мин")));
+        " · " + m.primary + " из 28 за тесты · сочинение " + (m.essay || 0) + " из 22 · тестовый " + spec.scale[m.primary + (m.essay || 0)] + " · " + m.minutes + " мин")));
     }
   }
 
@@ -133,11 +133,26 @@ siteHeader(); siteFooter();
     const d = Store.load();
     (d.mocks || (d.mocks = [])).unshift({ ts: Date.now(), primary, test, minutes });
     d.mocks.length = Math.min(d.mocks.length, 50);
+    const record = d.mocks[0];
     Store.save();
     clear();
 
-    box.innerHTML = '<div class="task"><span class="mono">Результат тестовой части</span><h2 class="sec">' + primary +
-      ' из 28 первичных</h2><p class="sub">Тестовый балл без сочинения: ' + test + ". Время: " + minutes + " мин.</p></div>";
+    box.innerHTML = '<div class="task"><span class="mono">Результат</span><h2 class="sec" id="total"></h2>' +
+      '<p class="sub" id="total-test"></p><p><label>Балл за сочинение (0–22), если писали и оценили его: ' +
+      '<input id="essay" inputmode="numeric" maxlength="2" size="3"></label></p></div>';
+    const total = () => {
+      const essay = record.essay || 0;
+      $("#total").textContent = (primary + essay) + " из 50 первичных";
+      $("#total-test").textContent = "Тестовый балл: " + spec.scale[primary + essay] + ". Тесты: " + primary +
+        " из 28, сочинение: " + essay + " из 22. Время: " + minutes + " мин.";
+    };
+    $("#essay").addEventListener("input", e => {
+      e.target.value = e.target.value.replace(/\D/g, "");
+      if (+e.target.value > 22) e.target.value = "22";
+      record.essay = +e.target.value;
+      Store.save(); total();
+    });
+    total();
     tasks.forEach((t, i) => {
       const n = t.number, full = points[i] === maxScore(n);
       const det = el("details", "lesson");
