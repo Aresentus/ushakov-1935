@@ -21,12 +21,17 @@ siteHeader(); siteFooter();
     const pure = tasks.filter(t => t.skills.length === min);
     if (pure.length >= 10) tasks = pure;
   }
-  // работа над ошибками: до половины сессии — задания, где последний ответ был неверным
-  const last = {};
-  state.history.forEach(x => { if (!(x.id in last)) last[x.id] = x.ok; }); // история идёт от новых к старым
-  const wrong = shuffle(tasks.filter(x => last[x.id] === false)).slice(0, 5);
-  const rest = shuffle(tasks.filter(x => !wrong.includes(x))).slice(0, 10 - wrong.length);
-  tasks = shuffle(wrong.concat(rest));
+  // mistakes=1 — только нерешённые ошибки; id — одно задание
+  const one = params.get("id"), onlyWrong = params.get("mistakes");
+  const wrongIds = new Set(mistakesFor(state, n, tasks).wrong.map(t => t.id));
+  if (one) tasks = tasks.filter(t => t.id === one);
+  else if (onlyWrong) tasks = shuffle(tasks.filter(t => wrongIds.has(t.id))).slice(0, 10);
+  else {
+    // обычная сессия: до половины — прошлые ошибки
+    const wrong = shuffle(tasks.filter(t => wrongIds.has(t.id))).slice(0, 5);
+    const rest = shuffle(tasks.filter(t => !wrong.includes(t))).slice(0, 10 - wrong.length);
+    tasks = shuffle(wrong.concat(rest));
+  }
   // на задания с текстом времени втрое больше
   const LIMIT = ({ time: 120, blitz: 30 }[mode] || 0) * ([1, 2, 3, 8, 22, 23, 24, 25, 26].includes(n) ? 3 : 1);
   const startPred = Engine.predict(spec, state);
@@ -68,7 +73,7 @@ siteHeader(); siteFooter();
   function renderTask() {
     answered = false;
     const t = tasks[idx];
-    label.textContent = "№" + n + " · " + modeName + " · задание " + (idx + 1) + " из " + tasks.length + (last[t.id] === false ? " · повтор ошибки" : "");
+    label.textContent = "№" + n + " · " + modeName + " · задание " + (idx + 1) + " из " + tasks.length + (wrongIds.has(t.id) ? " · повтор ошибки" : "");
     const area = $("#task-area"); area.innerHTML = "";
     const box = el("div", "task");
     box.appendChild(el("p", "prompt", t.prompt));
@@ -89,7 +94,7 @@ siteHeader(); siteFooter();
       input.inputMode = "numeric";
       input.maxLength = 9;
       input.addEventListener("input", () => {
-        input.value = input.value.replace(/\D/g, "").slice(0, 5);
+        input.value = input.value.replace(/\D/g, "").slice(0, 9);
       });
     } else {
       input.addEventListener("input", () => {
@@ -112,7 +117,7 @@ siteHeader(); siteFooter();
     input.addEventListener("keydown", e => { if (e.key === "Enter") submit(input.value, false); });
     $("#flag").onclick = e => {
       e.preventDefault();
-      const on = Store.toggleFlag(t.id);
+      const on = Store.toggleFlag(t.id, taskHash(t));
       $("#flag").textContent = on ? "⚑ помечено" : "⚑ ответ кажется неверным";
     };
     startTimer();

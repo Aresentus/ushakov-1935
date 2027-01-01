@@ -33,7 +33,7 @@ const Store = {
     Engine.update(d, task, ok);
     const ns = this.num(task.number); ns.solved++; if (ok) ns.correct++;
     if (task.topic) { const t = this.topic(task.topic); t.solved++; if (ok) t.correct++; }
-    d.history.unshift({ ts: Date.now(), n: task.number, id: task.id, ok, mode });
+    d.history.unshift({ ts: Date.now(), n: task.number, id: task.id, h: taskHash(task), ok, mode });
     if (d.history.length > 500) d.history.length = 500;
     this.save();
   },
@@ -54,8 +54,9 @@ const Store = {
     spec.numbers.forEach(x => { if (x.skills) day.mastery[x.n] = Math.round(Engine.prob(spec, d, x.n) * 100) / 100; });
     this.save();
   },
-  toggleFlag(id) {
+  toggleFlag(id, h) {
     const d = this.load();
+    if (h) (d.flagHash || (d.flagHash = {}))[id] = h;
     const i = d.flags.indexOf(id);
     if (i >= 0) d.flags.splice(i, 1); else d.flags.push(id);
     this.save();

@@ -39,8 +39,32 @@ function markNav() {
 const NAV = [
   ["topics.html", "Темы и теория"],
   ["trainers.html", "Тренажёры"],
-  ["progress.html", "Прогресс"]
+  ["progress.html", "Прогресс"],
+  ["mistakes.html", "Мои ошибки"]
 ];
+// отпечаток текста задания: коды вроде t9-012 меняются при обновлении материала
+function taskHash(t) {
+  const s = JSON.stringify([t.prompt, t.items]);
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+// задание по сохранённой записи; у старых записей отпечатка нет
+function findTask(tasks, id, h) { return tasks.find(t => h ? taskHash(t) === h : t.id === id); }
+// нерешённые ошибки и пометки по номеру
+function mistakesFor(state, n, tasks) {
+  const seen = new Set(), wrong = [];
+  state.history.forEach(x => { // от новых ответов к старым
+    if (x.n !== n) return;
+    const t = findTask(tasks, x.id, x.h);
+    if (!t || seen.has(t.id)) return;
+    seen.add(t.id);
+    if (!x.ok) wrong.push(t);
+  });
+  const flagged = state.flags.filter(id => id.startsWith("t" + n + "-"))
+    .map(id => ({ id, task: findTask(tasks, id, (state.flagHash || {})[id]) })).filter(f => f.task);
+  return { wrong, flagged };
+}
 function themeToggle() {
   const root = document.documentElement;
   const b = el("button", "theme-toggle");

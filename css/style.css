@@ -301,3 +301,5 @@ nav.main a.active, .chip.on, .range-control button.on { background: var(--accent
 .err-bar i { display: block; height: 100%; background: var(--bad); }
 .err-links { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 480px) { .err-row { grid-template-columns: 1fr; } .err-num { text-align: left; } }
+#list .err-row { grid-template-columns: 1fr; }
+#list p.err-links { margin: 8px 0 12px; }
