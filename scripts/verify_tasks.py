@@ -172,7 +172,13 @@ def check21():
 def check678():
     errors = 0
     six = {s["text"]: s["extra"] for s in load("data/source/pleonazm.json")}
+    zam = {s["text"]: s["answers"] for s in load("data/source/zamena.json")}
     for t in load("data/tasks/6.json"):
+        body = t["prompt"].split("<br><br>")[1]
+        if body in zam:
+            if [t["answer"]] + t.get("accept", []) != zam[body]:
+                print("ОШИБКА:", t["id"]); errors += 1
+            continue
         text = t["prompt"].split("<br><br>")[1]
         if six[text] != t["answer"] or t["answer"].lower() not in text.lower():
             print("ОШИБКА:", t["id"]); errors += 1

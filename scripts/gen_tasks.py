@@ -354,9 +354,17 @@ def gen_task(num, i, tier, skill, prompt, items, answer, explanation):
             "source": {"label": "примеры сайта · проверить на Грамоте.ру", "url": "https://gramota.ru"}}
 
 def gen6():
-    return [gen_task(6, i, ["easy", "exam", "hard"][i % 3], "s6-lex",
-                     "Отредактируйте предложение: исправьте лексическую ошибку, исключив лишнее слово. Выпишите это слово в той форме, в какой оно стоит.<br><br>" + s["text"],
-                     [], s["extra"], "<br>Лишнее слово: <b>" + s["extra"] + "</b>") for i, s in enumerate(load("pleonazm.json"), 1)]
+    tiers = ["exam", "hard"]
+    out = [gen_task(6, i, tiers[i % 2], "s6-lex",
+           "Отредактируйте предложение: исправьте лексическую ошибку, исключив лишнее слово. Выпишите это слово в той форме, в какой оно стоит.<br><br>" + s["text"],
+           [], s["extra"], "<br>Лишнее слово: <b>" + s["extra"] + "</b>") for i, s in enumerate(load("pleonazm.json"), 1)]
+    for i, s in enumerate(load("zamena.json"), 201):
+        t = gen_task(6, i, tiers[i % 2], "s6-lex",
+            "Отредактируйте предложение: исправьте лексическую ошибку, заменив неверно употреблённое слово. Запишите подобранное слово в нужной форме.<br><br>" + s["text"],
+            [], s["answers"][0], "<br>Подходит: <b>" + ", ".join(s["answers"]) + "</b>")
+        t["accept"] = s["answers"][1:]
+        out.append(t)
+    return out
 
 def gen7():
     rnd = random.Random(7)
@@ -365,7 +373,7 @@ def gen7():
     right = [s for s in data if not s["fix"]]
     tasks = []
     for i in range(1, 61):
-        bad = wrong[(i - 1) % len(wrong)]
+        bad = wrong[(i - 1 + 20) % len(wrong)]
         picks = rnd.sample(right, 4) + [bad]
         rnd.shuffle(picks)
         show = lambda s: s["text"].replace("{", "<b>").replace("}", "</b>")
