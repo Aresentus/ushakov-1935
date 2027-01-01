@@ -108,7 +108,7 @@ def gen_rows(num, source):
     rnd = random.Random(num)
     words = load(source)
     letter = lambda x: x["word"][x["word"].index("[") + 1]
-    pools = {"easy": [w for w in words if w["level"] == 1], "exam": words,
+    pools = {"easy": [w for w in words if w["level"] == 1], "exam": [w for w in words if w["level"] == 2] + [w for w in words if w["level"] == 1][::2],
              "hard": [w for w in words if w["level"] == 2]}
     tasks, n, seen = [], 0, set()
     for tier, pool in pools.items():
@@ -239,7 +239,7 @@ def gen15():
         while made < 20:
             want = 2 if made % 4 else 1  # чаще спрашивают НН, как на экзамене
             k = rnd.choice([2, 3, 3])
-            picks = rnd.sample([s for s in pool if s["n"] == want], k) + rnd.sample([s for s in pool if s["n"] != want], 5 - k)
+            picks = rnd.sample([s for s in pool if s["n"] == want], k + 1) + rnd.sample([s for s in pool if s["n"] != want], 6 - k)
             key = (want, frozenset(s["text"] for s in picks))
             if key in seen:
                 continue
@@ -295,6 +295,8 @@ def gen_marks(num, source):
     tasks = []
     for n, s in enumerate(load(source), 1):
         marks = re.findall("[,^]", s["text"])
+        if len(marks) < 4:
+            continue
         counter = iter(range(1, len(marks) + 1))
         shown = re.sub("[,^]", lambda m: f" <b>({next(counter)})</b>", s["text"])
         answer = "".join(str(i) for i, m in enumerate(marks, 1) if m == ",")
