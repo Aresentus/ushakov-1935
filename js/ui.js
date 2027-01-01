@@ -40,6 +40,7 @@ const NAV = [
   ["topics.html", "Темы и теория"],
   ["trainers.html", "Тренажёры"],
   ["mock.html", "Пробник"],
+  ["essay.html", "Сочинение № 27"],
   ["progress.html", "Прогресс"],
   ["mistakes.html", "Мои ошибки"]
 ];

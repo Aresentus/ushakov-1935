@@ -4,6 +4,14 @@ siteHeader(); siteFooter();
   const spec = await loadSpec();
   const state = Store.load();
   const pr = Engine.predict(spec, state);
+  const assessment = state.essay?.assessment;
+  const essayInfo = $("#essay-progress");
+  essayInfo.textContent = assessment && Number.isInteger(assessment.score)
+    ? "Последняя сохранённая самопроверка № 27: " + assessment.score + " из 22 · " +
+      assessment.title + " · " + new Date(assessment.ts).toLocaleDateString("ru-RU") + ". "
+    : "Сочинение № 27 пока не оценено. ";
+  const essayLink = el("a", null, "Открыть сочинение");
+  essayLink.href = "essay.html"; essayInfo.appendChild(essayLink);
   const hasAttempts = Object.values(state.numbers).some(n => n.solved > 0);
   $("#scorebox").innerHTML = '<div class="big-n">' + pr.expectedTest + '</div>' +
     '<div class="meta">диапазон <b>' + pr.lo + '–' + pr.hi + '</b><br>' +

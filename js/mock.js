@@ -139,7 +139,19 @@ siteHeader(); siteFooter();
 
     box.innerHTML = '<div class="task"><span class="mono">Результат</span><h2 class="sec" id="total"></h2>' +
       '<p class="sub" id="total-test"></p><p><label>Балл за сочинение (0–22), если писали и оценили его: ' +
-      '<input id="essay" inputmode="numeric" maxlength="2" size="3"></label></p></div>';
+      '<input id="essay" inputmode="numeric" maxlength="2" size="3"></label></p>' +
+      '<p><a class="btn ghost sm" href="essay.html">Написать и оценить сочинение</a> <span id="saved-essay"></span></p></div>';
+    const savedEssay = Store.load().essay?.assessment;
+    if (savedEssay && Number.isInteger(savedEssay.score) && savedEssay.score >= 0 && savedEssay.score <= 22) {
+      const b = el("button", "btn sm", "Перенести оценку: " + savedEssay.score + " из 22");
+      b.type = "button";
+      b.title = savedEssay.title + " · " + new Date(savedEssay.ts).toLocaleDateString("ru-RU");
+      b.addEventListener("click", () => {
+        $("#essay").value = String(savedEssay.score);
+        $("#essay").dispatchEvent(new Event("input"));
+      });
+      $("#saved-essay").appendChild(b);
+    }
     const total = () => {
       const essay = record.essay || 0;
       $("#total").textContent = (primary + essay) + " из 50 первичных";
