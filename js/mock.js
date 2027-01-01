@@ -138,7 +138,7 @@ siteHeader(); siteFooter();
     clear();
 
     box.innerHTML = '<div class="task"><span class="mono">Результат</span><h2 class="sec" id="total"></h2>' +
-      '<p class="sub" id="total-test"></p><p><label>Балл за сочинение (0–22), если писали и оценили его: ' +
+      '<p class="sub" id="total-test"></p><p><label>Цель по тестовому баллу: <input id="goal" inputmode="numeric" maxlength="3" size="4"></label></p><p class="note" id="goal-text"></p><p><label>Балл за сочинение (0–22), если писали и оценили его: ' +
       '<input id="essay" inputmode="numeric" maxlength="2" size="3"></label></p>' +
       '<p><a class="btn ghost sm" href="essay.html">Написать и оценить сочинение</a> <span id="saved-essay"></span></p></div>';
     const savedEssay = Store.load().essay?.assessment;
@@ -152,6 +152,21 @@ siteHeader(); siteFooter();
       });
       $("#saved-essay").appendChild(b);
     }
+    $("#goal").value = Store.load().goal || 70;
+    const goalText = () => {
+      const goal = +$("#goal").value;
+      const need = spec.scale.findIndex(v => v >= goal) - primary;
+      $("#goal-text").textContent = !goal || goal > 100 ? "Введите цель от 1 до 100." :
+        "Без сочинения: " + spec.scale[primary] + " тестовых. " +
+        (need <= 0 ? "Цель достигнута уже тестами." :
+          need <= 22 ? "Для цели " + goal + " нужно набрать за сочинение " + need + " из 22." :
+          "С этими тестами цель " + goal + " не достичь даже с сочинением на 22: доберите " + (need - 22) + " перв. в тестах.");
+    };
+    $("#goal").addEventListener("input", e => {
+      e.target.value = e.target.value.replace(/\D/g, "");
+      Store.load().goal = +e.target.value; Store.save(); goalText();
+    });
+    goalText();
     const total = () => {
       const essay = record.essay || 0;
       $("#total").textContent = (primary + essay) + " из 50 первичных";

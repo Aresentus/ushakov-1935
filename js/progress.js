@@ -132,6 +132,6 @@ siteHeader(); siteFooter();
     catch (err) { alert("Не удалось импортировать: " + err.message); }
   };
   $("#reset").onclick = () => {
-    if (confirm("Сбросить весь прогресс? Это действие нельзя отменить.")) { Store.reset(); location.reload(); }
+    if (confirm("Сбросить прогресс и историю пробников? Черновики сочинений останутся. Отменить действие нельзя.")) { Store.reset(); location.reload(); }
   };
 })();

@@ -14,8 +14,8 @@ siteHeader(); siteFooter();
     '<button class="btn ghost" id="essay-copy" type="button">Скопировать для проверки ИИ</button>' +
     '<p class="sub" id="essay-copy-status" aria-live="polite"></p></div>';
   const select = $("#essay-text-select"), editor = $("#essay-draft");
-  ESSAY_TEXTS.forEach(t => { const o = document.createElement("option"); o.value = t.id; o.textContent = t.title; select.appendChild(o); });
-  if (!ESSAY_TEXTS.some(t => t.id === essay.selected)) essay.selected = ESSAY_TEXTS[0].id;
+  ESSAY_TEXTS.filter(t => !t.short || essay.drafts[t.id]?.text).forEach(t => { const o = document.createElement("option"); o.value = t.id; o.textContent = t.title; select.appendChild(o); });
+  if (![...select.options].some(o => o.value === essay.selected)) essay.selected = ESSAY_TEXTS[0].id;
   select.value = essay.selected;
   const draft = () => essay.drafts[essay.selected] ||
     (essay.drafts[essay.selected] = { text: "", marks: {} });

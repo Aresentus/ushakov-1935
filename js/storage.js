@@ -68,5 +68,10 @@ const Store = {
     if (!obj || typeof obj !== "object" || !obj.skills) throw new Error("Неверный формат");
     this.data = obj; this.load(); this.save();
   },
-  reset() { this.data = this.fresh(); this.save(); }
+  reset() {
+    const essay = this.load().essay;
+    this.data = this.fresh();
+    if (essay) this.data.essay = { selected: essay.selected, drafts: essay.drafts };
+    this.save();
+  }
 };
